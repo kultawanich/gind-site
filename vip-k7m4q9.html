@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>GinD VIP Codes</title>
+  <style>
+    :root { --bg: #faf9f6; --card: #ffffff; --text: #1c1c1e; --muted: #6e6e73; --accent: #ff7a00; --border: #eceae4; --ok: #16a34a; --danger: #dc2626; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0f0f12; --card: #1a1a1f; --text: #f5f5f7; --muted: #a1a1a6; --accent: #ff9500; --border: #2c2c34; --ok: #22c55e; --danger: #f87171; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Sukhumvit Set", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 16px 64px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 16px; }
+    h1 { margin: 0 0 4px; font-size: 24px; }
+    h2 { margin: 0 0 12px; font-size: 17px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input[type="password"], input[type="text"], select {
+      flex: 1; min-width: 180px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px;
+    }
+    button {
+      padding: 12px 18px; border-radius: 12px; border: none; cursor: pointer;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
+    }
+    button.sec { background: rgba(255,122,0,0.14); color: var(--accent); }
+    button.sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+    button.danger { background: rgba(220,38,38,0.12); color: var(--danger); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 0; }
+    .stat { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
+    .stat b { display: block; font-size: 22px; color: var(--accent); }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #111; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; display: none; z-index: 99; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+    }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 13px; color: var(--accent); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(255,122,0,0.14); color: var(--accent); margin-left: 6px; }
+    .hidden { display: none; }
+    .err { color: var(--danger); font-size: 13px; margin-top: 8px; }
+    details summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Lock Screen -->
+    <div id="lockCard" class="card">
+      <h1>🔒 GinD VIP Code Manager</h1>
+      <p class="muted">Private distribution panel — enter your admin password to unlock.</p>
+      <div class="row" style="margin-top:14px;">
+        <input id="pwInput" type="password" placeholder="Admin password" autocomplete="current-password" />
+        <button id="unlockBtn">Unlock</button>
+      </div>
+      <div id="lockErr" class="err"></div>
+    </div>
+
+    <!-- Main Panel -->
+    <div id="app" class="hidden">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <h1>🎟️ GinD VIP Codes</h1>
+            <div class="muted">Synced live via Cloudflare KV (iPhone &amp; Mac)</div>
+          </div>
+          <button class="sec sm" id="lockBtn">Lock</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="stLeft">0</b><span class="muted">Available</span></div>
+          <div class="stat"><b id="stUsed">0</b><span class="muted">Given</span></div>
+          <div class="stat"><b id="stTotal">0</b><span class="muted">Total</span></div>
+        </div>
+      </div>
+
+      <!-- Claim & Copy -->
+      <div class="card">
+        <h2>Give Next Code to a Friend</h2>
+        <div class="row">
+          <input id="friendName" type="text" placeholder="Friend's name (e.g. พี่ต้อม, Wiphada)" />
+          <select id="labelFilter" style="flex:0 0 150px;">
+            <option value="ALL">Any Offer</option>
+          </select>
+          <button id="claimBtn">Claim &amp; Copy LINE</button>
+        </div>
+        <div id="claimErr" class="err"></div>
+      </div>
+
+      <!-- Import CSV -->
+      <div class="card">
+        <details id="importBox">
+          <summary>📥 Import Apple Offer Codes CSV</summary>
+          <p class="muted" style="margin:8px 0 10px;">Upload <code>OfferCodeOneTimeUseCodes_*.csv</code> from App Store Connect. Existing codes &amp; history are preserved automatically.</p>
+          <div class="row">
+            <input id="csvFile" type="file" accept=".csv,.txt" style="flex:1;" />
+            <input id="csvLabel" type="text" value="1-Year Free" placeholder="Label (e.g. 1-Year Free)" style="flex:0 0 150px;" />
+            <button class="sec" id="importBtn">Upload to KV</button>
+          </div>
+          <div id="importMsg" class="muted" style="margin-top:8px;"></div>
+        </details>
+      </div>
+
+      <!-- Given History -->
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <h2 style="margin:0;">Given History</h2>
+          <input id="searchInput" type="text" placeholder="Search friend or code..." style="max-width:240px; padding:8px 12px; font-size:13px;" />
+        </div>
+        <div id="historyList" class="list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const API = "https://gind-ai-proxy.kultawanich.workers.dev/v1/admin/codes";
+    const APP_ID = "6841039373";
+    let adminPassword = sessionStorage.getItem("gind_vip_pw") || "";
+    let allCodes = [];
+
+    const $ = (id) => document.getElementById(id);
+
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+
+    function redeemUrl(code) {
+      return `https://apps.apple.com/redeem?ctx=offercodes&id=${APP_ID}&code=${encodeURIComponent(code)}`;
+    }
+
+    function buildLineMessage(item) {
+      const period = (item.label || "").toLowerCase().includes("month") ? "1 เดือน" : "1 ปี";
+      return `แอป GinD (กินดี) เปิดให้โหลดบน App Store แล้ว! 🎉\nเอาโค้ด GinD Pro ฟรี ${period} มาฝากครับ กดลิงก์นี้รับสิทธิ์ได้เลย (ใช้ได้ 1 คน/โค้ด):\n${redeemUrl(item.code)}\n\n(รับสิทธิ์แล้วสามารถกดยกเลิกการต่ออายุอัตโนมัติใน Settings → Subscriptions ได้ทันที โดยยังใช้ฟรีครบ ${period} เต็มเหมือนเดิมครับ ถ้าลองใช้แล้วชอบ ฝากกดรีวิว 5 ดาวบน App Store ให้หน่อยนะครับ 🙏✨)`;
+    }
+
+    async function copyText(text, okMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        toast(okMsg);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        toast(okMsg);
+      }
+    }
+
+    async function apiCall(method, body) {
+      const res = await fetch(API, {
+        method,
+        headers: {
+          "Authorization": `Bearer ${adminPassword}`,
+          ...(body ? { "Content-Type": "application/json" } : {}),
+        },
+        ...(body ? { body: JSON.stringify(body) } : {}),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function render() {
+      const used = allCodes.filter((c) => c.assignedTo);
+      const left = allCodes.length - used.length;
+      $("stLeft").textContent = left;
+      $("stUsed").textContent = used.length;
+      $("stTotal").textContent = allCodes.length;
+
+      // Update offer label filter
+      const labels = [...new Set(allCodes.map((c) => c.label).filter(Boolean))];
+      const currentVal = $("labelFilter").value;
+      $("labelFilter").innerHTML = `<option value="ALL">Any Offer (${left})</option>` +
+        labels.map((l) => {
+          const rem = allCodes.filter((c) => !c.assignedTo && c.label === l).length;
+          return `<option value="${l}">${l} (${rem})</option>`;
+        }).join("");
+      if (labels.includes(currentVal)) $("labelFilter").value = currentVal;
+
+      if (allCodes.length === 0) $("importBox").open = true;
+
+      const q = $("searchInput").value.trim().toLowerCase();
+      const filtered = used
+        .filter((c) => !q || c.assignedTo.toLowerCase().includes(q) || c.code.toLowerCase().includes(q))
+        .sort((a, b) => (b.assignedAt || "").localeCompare(a.assignedAt || ""));
+
+      if (filtered.length === 0) {
+        $("historyList").innerHTML = `<div class="muted" style="padding:10px 0;">No codes distributed yet.</div>`;
+        return;
+      }
+
+      $("historyList").innerHTML = filtered.map((item) => {
+        const dt = item.assignedAt ? new Date(item.assignedAt).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }) : "";
+        return `<div class="item">
+          <div>
+            <div><strong>${escapeHtml(item.assignedTo)}</strong><span class="pill">${escapeHtml(item.label || "VIP")}</span></div>
+            <div class="code">${escapeHtml(item.code)}</div>
+            <div class="muted">${dt}</div>
+          </div>
+          <div class="row" style="gap:6px;">
+            <button class="sec sm" onclick="copyItemMsg('${item.code}')">Copy LINE</button>
+            <button class="sec sm" onclick="copyItemLink('${item.code}')">Copy Link</button>
+            <button class="danger sm" onclick="undoItem('${item.code}')">Undo</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    window.copyItemMsg = (code) => {
+      const item = allCodes.find((c) => c.code === code);
+      if (item) copyText(buildLineMessage(item), `Copied LINE message for ${item.assignedTo}!`);
+    };
+    window.copyItemLink = (code) => {
+      copyText(redeemUrl(code), `Copied redeem link for ${code}!`);
+    };
+    window.undoItem = async (code) => {
+      if (!confirm(`Return code ${code} back to unused pool?`)) return;
+      try {
+        const data = await apiCall("POST", { action: "unclaim", code });
+        allCodes = data.codes;
+        render();
+        toast("Code returned to pool.");
+      } catch (e) { toast(e.message); }
+    };
+
+    async function unlock() {
+      $("lockErr").textContent = "";
+      $("unlockBtn").disabled = true;
+      try {
+        const data = await apiCall("GET");
+        allCodes = data.codes || [];
+        sessionStorage.setItem("gind_vip_pw", adminPassword);
+        $("lockCard").classList.add("hidden");
+        $("app").classList.remove("hidden");
+        render();
+      } catch (e) {
+        sessionStorage.removeItem("gind_vip_pw");
+        $("lockErr").textContent = e.message;
+      } finally {
+        $("unlockBtn").disabled = false;
+      }
+    }
+
+    $("unlockBtn").onclick = () => {
+      adminPassword = $("pwInput").value.trim();
+      if (!adminPassword) return;
+      unlock();
+    };
+    $("pwInput").addEventListener("keydown", (e) => { if (e.key === "Enter") $("unlockBtn").click(); });
+
+    $("lockBtn").onclick = () => {
+      adminPassword = "";
+      sessionStorage.removeItem("gind_vip_pw");
+      $("pwInput").value = "";
+      $("app").classList.add("hidden");
+      $("lockCard").classList.remove("hidden");
+    };
+
+    $("claimBtn").onclick = async () => {
+      $("claimErr").textContent = "";
+      const name = $("friendName").value.trim();
+      if (!name) { $("claimErr").textContent = "Please enter your friend's name first."; return; }
+      $("claimBtn").disabled = true;
+      try {
+        const data = await apiCall("POST", {
+          action: "claim",
+          assignedTo: name,
+          label: $("labelFilter").value,
+        });
+        allCodes = data.codes;
+        $("friendName").value = "";
+        render();
+        await copyText(buildLineMessage(data.claimed), `Claimed ${data.claimed.code} for ${name} & copied LINE message!`);
+      } catch (e) {
+        $("claimErr").textContent = e.message;
+      } finally {
+        $("claimBtn").disabled = false;
+      }
+    };
+
+    $("importBtn").onclick = async () => {
+      const file = $("csvFile").files[0];
+      if (!file) { $("importMsg").textContent = "Please choose a CSV file first."; return; }
+      const text = await file.text();
+      // Parse Apple Offer Code CSV (handles 1-column or multi-column CSV, skips headers like "Code")
+      const parsed = text.split(/\r?\n/)
+        .map((line) => line.split(",")[0].replace(/^"|"$/g, "").trim())
+        .filter((v) => /^[A-Z0-9]{8,24}$/i.test(v) && v.toLowerCase() !== "code" && v.toLowerCase() !== "codes");
+      if (parsed.length === 0) {
+        $("importMsg").textContent = "No valid offer codes found in file.";
+        return;
+      }
+      $("importBtn").disabled = true;
+      try {
+        const data = await apiCall("POST", {
+          action: "import",
+          codes: parsed,
+          label: $("csvLabel").value.trim() || "1-Year Free",
+        });
+        allCodes = data.codes;
+        $("importMsg").textContent = `Imported ${data.added} new codes (total: ${data.total}).`;
+        render();
+        toast(`Imported ${data.added} codes!`);
+      } catch (e) {
+        $("importMsg").textContent = e.message;
+      } finally {
+        $("importBtn").disabled = false;
+      }
+    };
+
+    $("searchInput").addEventListener("input", render);
+
+    if (adminPassword) unlock();
+  </script>
+</body>
+</html>
