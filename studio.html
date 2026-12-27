@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GinD Creator Studio — TikTok Publishing</title>
+  <style>
+    :root {
+      --cream: #FFF7EE;
+      --card: #FFFFFF;
+      --espresso: #261912;
+      --muted: #7E685A;
+      --orange: #FF6B2B;
+      --orange-soft: #FFEADC;
+      --green-bg: #E0F6EA;
+      --green-fg: #18884E;
+      --red-bg: #FFE2E0;
+      --red-fg: #D23030;
+      --border: #F0E0D0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      background: var(--cream);
+      color: var(--espresso);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 20px 60px;
+    }
+    .wrap { width: 100%; max-width: 720px; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--espresso);
+    }
+    .badge {
+      background: var(--orange-soft);
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(38, 25, 18, 0.05);
+    }
+    h1 { font-size: 24px; margin: 0; }
+    h2 { font-size: 18px; margin: 0 0 8px; }
+    p { margin: 0 0 14px; color: var(--muted); line-height: 1.5; font-size: 14px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-tiktok { background: #111111; color: #FFFFFF; }
+    .btn-primary { background: var(--orange); color: #FFFFFF; }
+    .btn-ghost { background: var(--cream); color: var(--espresso); border: 1px solid var(--border); font-size: 13px; padding: 8px 14px; }
+    .profile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--green-bg);
+      color: var(--green-fg);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .profile-left { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+      border: 2px solid #fff;
+    }
+    .status-box {
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 14px;
+      display: none;
+    }
+    .status-ok { background: var(--green-bg); color: var(--green-fg); display: block; }
+    .status-err { background: var(--red-bg); color: var(--red-fg); display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    .preview-img {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--espresso);
+    }
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 14px;
+      margin-bottom: 14px;
+      background: #FFFDFB;
+      color: var(--espresso);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <h1>GinD กินดี</h1>
+      </a>
+      <span class="badge">Creator Studio</span>
+    </header>
+
+    <!-- Step 1: TikTok OAuth Login -->
+    <div class="card">
+      <h2>1. Connect TikTok Account</h2>
+      <p>Sign in with TikTok to authorize GinD Creator Studio to upload approved Thai nutrition drafts directly to your TikTok account.</p>
+
+      <div id="connectArea">
+        <button id="connectBtn" class="btn btn-tiktok" onclick="startTikTokLogin()">
+          Continue with TikTok
+        </button>
+      </div>
+
+      <div id="connectedArea" style="display:none;">
+        <div class="profile">
+          <div class="profile-left">
+            <img id="userAvatar" class="avatar" alt="TikTok avatar" />
+            <div>
+              <div style="font-weight:700; font-size:15px;" id="userName">Connected</div>
+              <div style="font-size:12px; opacity:0.85;" id="userScopes">Scopes: user.info.basic, video.upload</div>
+            </div>
+          </div>
+          <button class="btn btn-ghost" onclick="disconnect()">Switch Account</button>
+        </div>
+      </div>
+
+      <div id="authStatus" class="status-box"></div>
+    </div>
+
+    <!-- Step 2: Review & Publish -->
+    <div class="card">
+      <h2>2. Review &amp; Publish Draft to TikTok</h2>
+      <p>Review the prepared GinD media card and caption below before sending it to your TikTok Inbox via the Content Posting API.</p>
+
+      <div class="grid">
+        <img id="mediaPreview" class="preview-img" src="https://gind.app/media/gind_demo_food.jpg" alt="GinD Nutrition Card" />
+        <div>
+          <label for="postTitle">Post Title</label>
+          <input id="postTitle" type="text" value="ขนมวัยเด็ก 4 อย่างในตำนาน กี่แคล?" />
+
+          <label for="postCaption">Caption</label>
+          <textarea id="postCaption">ชวนย้อนวัยมาดูแคลอรี่ขนมโปรดตอนเด็กกันหน่อย น้ำแข็งไส 210 แคล ขนมโตเกียว 240 แคล ขนมเบื้อง 280 แคล โรตีสายไหม 380 แคล ลองเช็กมื้อโปรดง่ายๆ ด้วย GinD กินดี ฟรีบน App Store #GinD #กินดี #นับแคล #คุมอาหาร</textarea>
+
+          <button id="publishBtn" class="btn btn-primary" onclick="publishToTikTok()" disabled>
+            Send Draft to TikTok Inbox
+          </button>
+          <div id="pubStatus" class="status-box"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <a href="./">Home</a> •
+      <a href="./privacy.html">Privacy Policy</a> •
+      <a href="./terms.html">Terms of Service</a>
+    </footer>
+  </div>
+
+  <script>
+    const CLIENT_KEY = "sbaw2mukxxx03f9o7t";
+    const REDIRECT_URI = "https://gind.app/studio.html";
+    const API_BASE = "https://n8n.gind.app/webhook";
+
+    function showStatus(id, msg, ok) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = "status-box " + (ok ? "status-ok" : "status-err");
+    }
+
+    function setConnected(user, scope) {
+      document.getElementById("connectArea").style.display = "none";
+      document.getElementById("connectedArea").style.display = "block";
+      document.getElementById("userName").textContent = "Connected as " + (user.display_name || "@gind.app") + " ✓";
+      document.getElementById("userScopes").textContent = "Granted scopes: " + (scope || "user.info.basic, video.upload");
+      const av = document.getElementById("userAvatar");
+      if (user.avatar_url) { av.src = user.avatar_url; av.style.display = "block"; }
+      else { av.style.display = "none"; }
+      document.getElementById("publishBtn").disabled = false;
+      sessionStorage.setItem("gind_tt_user", JSON.stringify({ user, scope }));
+    }
+
+    function disconnect() {
+      sessionStorage.removeItem("gind_tt_user");
+      document.getElementById("connectArea").style.display = "block";
+      document.getElementById("connectedArea").style.display = "none";
+      document.getElementById("publishBtn").disabled = true;
+      document.getElementById("authStatus").className = "status-box";
+    }
+
+    function startTikTokLogin() {
+      const state = "gind_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      sessionStorage.setItem("gind_tt_state", state);
+      const url = "https://www.tiktok.com/v2/auth/authorize/?" + new URLSearchParams({
+        client_key: CLIENT_KEY,
+        scope: "user.info.basic,video.upload",
+        response_type: "code",
+        redirect_uri: REDIRECT_URI,
+        state: state,
+        disable_auto_auth: "1"
+      }).toString();
+      window.location.href = url;
+    }
+
+    async function handleOAuthCallback() {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const state = params.get("state");
+      const err = params.get("error");
+
+      if (err) {
+        showStatus("authStatus", "TikTok login cancelled: " + (params.get("error_description") || err), false);
+        window.history.replaceState({}, "", REDIRECT_URI);
+        return;
+      }
+      if (!code) {
+        const saved = sessionStorage.getItem("gind_tt_user");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          setConnected(parsed.user, parsed.scope);
+        }
+        return;
+      }
+
+      const expectedState = sessionStorage.getItem("gind_tt_state");
+      window.history.replaceState({}, "", REDIRECT_URI);
+      if (!expectedState || state !== expectedState) {
+        showStatus("authStatus", "State verification failed. Please try connecting again.", false);
+        return;
+      }
+
+      showStatus("authStatus", "Completing TikTok OAuth login...", true);
+      try {
+        const res = await fetch(API_BASE + "/gind-tt-auth", {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ code, redirect_uri: REDIRECT_URI })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          showStatus("authStatus", "OAuth error: " + (data.error || "Unknown error"), false);
+          return;
+        }
+        document.getElementById("authStatus").className = "status-box";
+        setConnected(data.user || {}, data.scope);
+      } catch (e) {
+        showStatus("authStatus", "Network error connecting to GinD API: " + e.message, false);
+      }
+    }
+
+    async function publishToTikTok() {
+      const btn = document.getElementById("publishBtn");
+      btn.disabled = true;
+      btn.textContent = "Uploading to TikTok...";
+      showStatus("pubStatus", "Calling TikTok Content Posting API...", true);
+      try {
+        const res = await fetch(API_BASE + "/gind-tt-publish", {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({
+            title: document.getElementById("postTitle").value,
+            description: document.getElementById("postCaption").value,
+            media_url: "https://gind.app/media/gind_demo_food.jpg"
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          showStatus("pubStatus", "Publish failed: " + (data.error || "Unknown error"), false);
+        } else {
+          showStatus("pubStatus", "Success! Draft sent to TikTok Inbox (" + data.status + " • ID: " + data.publish_id + ")", true);
+        }
+      } catch (e) {
+        showStatus("pubStatus", "Network error: " + e.message, false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Draft to TikTok Inbox";
+      }
+    }
+
+    handleOAuthCallback();
+  </script>
+</body>
+</html>
