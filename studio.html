@@ -252,7 +252,7 @@
       sessionStorage.setItem("gind_tt_state", state);
       const url = "https://www.tiktok.com/v2/auth/authorize/?" + new URLSearchParams({
         client_key: CLIENT_KEY,
-        scope: "user.info.basic,video.upload",
+        scope: "user.info.basic,video.upload,video.publish",
         response_type: "code",
         redirect_uri: REDIRECT_URI,
         state: state,
