@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GinD Creator Studio — TikTok Publishing</title>
+  <title>GinD Creator Studio — TikTok Direct Post</title>
   <style>
     :root {
       --cream: #FFF7EE;
@@ -17,6 +17,7 @@
       --red-bg: #FFE2E0;
       --red-fg: #D23030;
       --border: #F0E0D0;
+      --soft-bg: #FFFBF6;
     }
     * { box-sizing: border-box; }
     body {
@@ -28,19 +29,19 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 36px 20px 60px;
+      padding: 32px 20px 60px;
     }
-    .wrap { width: 100%; max-width: 720px; }
+    .wrap { width: 100%; max-width: 780px; }
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       color: var(--espresso);
     }
@@ -61,7 +62,7 @@
       box-shadow: 0 8px 24px rgba(38, 25, 18, 0.05);
     }
     h1 { font-size: 24px; margin: 0; }
-    h2 { font-size: 18px; margin: 0 0 8px; }
+    h2 { font-size: 18px; margin: 0 0 6px; }
     p { margin: 0 0 14px; color: var(--muted); line-height: 1.5; font-size: 14px; }
     .btn {
       display: inline-flex;
@@ -77,9 +78,9 @@
       transition: transform 0.1s ease, opacity 0.15s ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-tiktok { background: #111111; color: #FFFFFF; }
-    .btn-primary { background: var(--orange); color: #FFFFFF; }
+    .btn-primary { background: var(--orange); color: #FFFFFF; width: 100%; }
     .btn-ghost { background: var(--cream); color: var(--espresso); border: 1px solid var(--border); font-size: 13px; padding: 8px 14px; }
     .profile {
       display: flex;
@@ -107,30 +108,66 @@
       font-weight: 600;
       margin-top: 14px;
       display: none;
+      line-height: 1.45;
     }
     .status-ok { background: var(--green-bg); color: var(--green-fg); display: block; }
     .status-err { background: var(--red-bg); color: var(--red-fg); display: block; }
     .grid {
       display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 20px;
+      grid-template-columns: 230px 1fr;
+      gap: 22px;
       align-items: start;
     }
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-    .preview-img {
-      width: 100%;
-      border-radius: 16px;
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    .preview-box {
+      background: var(--soft-bg);
       border: 1px solid var(--border);
-      display: block;
+      border-radius: 16px;
+      padding: 10px;
     }
-    label {
+    .preview-media {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      background: #111;
+      max-height: 400px;
+      object-fit: cover;
+    }
+    .type-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .type-tab {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .type-tab.active {
+      background: var(--orange-soft);
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+    .meta-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+    label.field-label {
       display: block;
       font-size: 13px;
       font-weight: 700;
       margin-bottom: 6px;
       color: var(--espresso);
     }
-    input, textarea {
+    input[type="text"], textarea, select {
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -141,7 +178,113 @@
       background: #FFFDFB;
       color: var(--espresso);
     }
-    textarea { min-height: 92px; resize: vertical; }
+    textarea { min-height: 86px; resize: vertical; }
+    .panel {
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.5px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      color: var(--espresso);
+    }
+    .check-row:last-child { margin-bottom: 0; }
+    .check-row.disabled { opacity: 0.45; cursor: not-allowed; }
+    .check-row input[type="checkbox"] {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--orange);
+      flex-shrink: 0;
+    }
+    .check-hint {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #D8C9BC;
+      border-radius: 999px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: var(--orange); }
+    .switch input:checked + .slider:before { transform: translateX(20px); }
+    .commercial-sub {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: none;
+    }
+    .disclosure-banner {
+      font-size: 12px;
+      background: var(--orange-soft);
+      color: var(--espresso);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      display: none;
+    }
+    .warn-text {
+      font-size: 12px;
+      color: var(--red-fg);
+      margin-top: 6px;
+      display: none;
+    }
+    .consent-box {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: #FAF5F0;
+      border-radius: 12px;
+    }
+    .consent-box a { color: var(--orange); font-weight: 600; }
     footer {
       margin-top: 16px;
       text-align: center;
@@ -157,13 +300,13 @@
       <a class="brand" href="./">
         <h1>GinD กินดี</h1>
       </a>
-      <span class="badge">Creator Studio</span>
+      <span class="badge">Creator Studio • Direct Post</span>
     </header>
 
-    <!-- Step 1: TikTok OAuth Login -->
+    <!-- Step 1: TikTok OAuth Login & Creator Info -->
     <div class="card">
       <h2>1. Connect TikTok Account</h2>
-      <p>Sign in with TikTok to authorize GinD Creator Studio to upload approved Thai nutrition drafts directly to your TikTok account.</p>
+      <p>Sign in with TikTok to load your creator posting settings and publish approved GinD Thai nutrition videos or photo cards directly to your profile.</p>
 
       <div id="connectArea">
         <button id="connectBtn" class="btn btn-tiktok" onclick="startTikTokLogin()">
@@ -177,7 +320,8 @@
             <img id="userAvatar" class="avatar" alt="TikTok avatar" />
             <div>
               <div style="font-weight:700; font-size:15px;" id="userName">Connected</div>
-              <div style="font-size:12px; opacity:0.85;" id="userScopes">Scopes: user.info.basic, video.upload</div>
+              <div style="font-size:12.5px; opacity:0.9;" id="creatorHandle">Posting to: @gind.app</div>
+              <div style="font-size:12px; opacity:0.8;" id="userScopes">Granted scopes: user.info.basic, video.upload, video.publish</div>
             </div>
           </div>
           <button class="btn btn-ghost" onclick="disconnect()">Switch Account</button>
@@ -187,22 +331,96 @@
       <div id="authStatus" class="status-box"></div>
     </div>
 
-    <!-- Step 2: Review & Publish -->
+    <!-- Step 2: Review, Configure & Direct Post -->
     <div class="card">
-      <h2>2. Review &amp; Publish Draft to TikTok</h2>
-      <p>Review the prepared GinD media card and caption below before sending it to your TikTok Inbox via the Content Posting API.</p>
+      <h2>2. Review Settings &amp; Direct Post to TikTok</h2>
+      <p>Review your media, select visibility and interaction preferences, and confirm commercial content disclosure before publishing directly to TikTok.</p>
 
       <div class="grid">
-        <img id="mediaPreview" class="preview-img" src="https://gind.app/media/gind_demo_food.jpg" alt="GinD Nutrition Card" />
-        <div>
-          <label for="postTitle">Post Title</label>
-          <input id="postTitle" type="text" value="ขนมวัยเด็ก 4 อย่างในตำนาน กี่แคล?" />
+        <div class="preview-box">
+          <div class="type-tabs">
+            <button id="tabVideo" class="type-tab active" type="button" onclick="setMediaType('VIDEO')">Video (Reel)</button>
+            <button id="tabPhoto" class="type-tab" type="button" onclick="setMediaType('PHOTO')">Photo Card</button>
+          </div>
+          <video id="videoPreview" class="preview-media" controls playsinline muted src="https://gind.app/media/GinD_Ep2_GuessCal_MooPing_Leda_1080x1920.mp4"></video>
+          <img id="photoPreview" class="preview-media" style="display:none;" src="https://gind.app/media/GinD_Card_NYE_Party_4Meals_1080x1350.jpg" alt="GinD Nutrition Card" />
+          <div id="durationNote" class="meta-note">Duration: 15s • Max allowed by creator: 600s</div>
+        </div>
 
-          <label for="postCaption">Caption</label>
-          <textarea id="postCaption">ชวนย้อนวัยมาดูแคลอรี่ขนมโปรดตอนเด็กกันหน่อย น้ำแข็งไส 210 แคล ขนมโตเกียว 240 แคล ขนมเบื้อง 280 แคล โรตีสายไหม 380 แคล ลองเช็กมื้อโปรดง่ายๆ ด้วย GinD กินดี ฟรีบน App Store #GinD #กินดี #นับแคล #คุมอาหาร</textarea>
+        <div>
+          <label class="field-label" for="postTitle">Title</label>
+          <input id="postTitle" type="text" value="ทายกัน หมูปิ้ง 3 ไม้ + ข้าวเหนียวกี่แคล?" />
+
+          <label class="field-label" for="postCaption">Caption &amp; Hashtags</label>
+          <textarea id="postCaption">เมนูมื้อเช้าสุดฮิตของชาวออฟฟิศ ทายถูกกันไหม หมูปิ้ง 3 ไม้ + ข้าวเหนียว 1 ห่อ กี่แคล? เช็กง่ายๆ ด้วย GinD กินดี ฟรีบน App Store #GinD #กินดี #นับแคล #อาหารไทย</textarea>
+
+          <!-- Required: Privacy Level Dropdown (No default value selected) -->
+          <label class="field-label" for="privacySelect">Who can view this post <span style="color:var(--red-fg);">*</span></label>
+          <select id="privacySelect" onchange="updateFormState()">
+            <option value="" disabled selected>Select privacy level...</option>
+            <option value="PUBLIC_TO_EVERYONE">Public (Everyone)</option>
+            <option value="MUTUAL_FOLLOW_FRIENDS">Friends (Mutual followers)</option>
+            <option value="SELF_ONLY">Only me (Private)</option>
+          </select>
+
+          <!-- Required: Interaction Settings (All unchecked by default) -->
+          <div class="panel">
+            <div class="panel-title">Allow users to</div>
+            <label class="check-row" id="rowComment">
+              <input type="checkbox" id="chkComment" onchange="updateFormState()" />
+              <span>Comment</span>
+            </label>
+            <label class="check-row" id="rowDuet">
+              <input type="checkbox" id="chkDuet" onchange="updateFormState()" />
+              <span>Duet <span id="duetNote" style="color:var(--muted); font-size:12px;"></span></span>
+            </label>
+            <label class="check-row" id="rowStitch">
+              <input type="checkbox" id="chkStitch" onchange="updateFormState()" />
+              <span>Stitch <span id="stitchNote" style="color:var(--muted); font-size:12px;"></span></span>
+            </label>
+          </div>
+
+          <!-- Required: Commercial Content Disclosure (Off by default) -->
+          <div class="panel">
+            <div class="switch-row">
+              <span>Disclose commercial content</span>
+              <label class="switch">
+                <input type="checkbox" id="commercialToggle" onchange="updateFormState()" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div style="font-size:12px; color:var(--muted); margin-top:4px;">
+              Turn on to disclose that this post promotes goods or services in exchange for something of value.
+            </div>
+
+            <div id="commercialSub" class="commercial-sub">
+              <label class="check-row">
+                <input type="checkbox" id="chkYourBrand" onchange="updateFormState()" />
+                <span>
+                  <strong>Your brand</strong>
+                  <span class="check-hint">You are promoting yourself or your own business.</span>
+                </span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="chkBrandedContent" onchange="updateFormState()" />
+                <span>
+                  <strong>Branded content</strong>
+                  <span class="check-hint">You are promoting another brand or a third party.</span>
+                </span>
+              </label>
+              <div id="disclosureBanner" class="disclosure-banner"></div>
+              <div id="commercialWarn" class="warn-text">Please select at least one option ("Your brand" or "Branded content") to continue.</div>
+            </div>
+          </div>
+
+          <!-- Required: Music Usage & Branded Content Policy Declaration -->
+          <div id="consentBox" class="consent-box">
+            By posting, you agree to TikTok's
+            <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.
+          </div>
 
           <button id="publishBtn" class="btn btn-primary" onclick="publishToTikTok()" disabled>
-            Send Draft to TikTok Inbox
+            Publish to TikTok
           </button>
           <div id="pubStatus" class="status-box"></div>
         </div>
@@ -221,30 +439,179 @@
     const REDIRECT_URI = "https://gind.app/studio.html";
     const API_BASE = "https://n8n.gind.app/webhook";
 
+    const PRIVACY_LABELS = {
+      PUBLIC_TO_EVERYONE: "Public (Everyone)",
+      MUTUAL_FOLLOW_FRIENDS: "Friends (Mutual followers)",
+      FOLLOWER_OF_CREATOR: "Followers",
+      SELF_ONLY: "Only me (Private)"
+    };
+
+    let isConnected = false;
+    let currentMediaType = "VIDEO";
+    let creatorInfo = {
+      creator_nickname: "gind.app",
+      creator_username: "gind.app",
+      privacy_level_options: ["PUBLIC_TO_EVERYONE", "MUTUAL_FOLLOW_FRIENDS", "SELF_ONLY"],
+      comment_disabled: false,
+      duet_disabled: false,
+      stitch_disabled: false,
+      max_video_post_duration_sec: 600
+    };
+
     function showStatus(id, msg, ok) {
       const el = document.getElementById(id);
       el.textContent = msg;
       el.className = "status-box " + (ok ? "status-ok" : "status-err");
     }
 
-    function setConnected(user, scope) {
+    function populatePrivacyOptions() {
+      const sel = document.getElementById("privacySelect");
+      const currentVal = sel.value;
+      const branded = document.getElementById("commercialToggle").checked && document.getElementById("chkBrandedContent").checked;
+      const options = creatorInfo.privacy_level_options || ["PUBLIC_TO_EVERYONE", "MUTUAL_FOLLOW_FRIENDS", "SELF_ONLY"];
+
+      sel.innerHTML = "";
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.disabled = true;
+      placeholder.selected = !currentVal;
+      placeholder.textContent = "Select privacy level...";
+      sel.appendChild(placeholder);
+
+      for (const opt of options) {
+        const o = document.createElement("option");
+        o.value = opt;
+        if (branded && opt === "SELF_ONLY") {
+          o.disabled = true;
+          o.textContent = (PRIVACY_LABELS[opt] || opt) + " — Not available for branded content";
+        } else {
+          o.textContent = PRIVACY_LABELS[opt] || opt;
+        }
+        if (opt === currentVal && !o.disabled) {
+          o.selected = true;
+        }
+        sel.appendChild(o);
+      }
+
+      if (branded && currentVal === "SELF_ONLY") {
+        sel.value = "";
+      }
+    }
+
+    function setMediaType(type) {
+      currentMediaType = type;
+      document.getElementById("tabVideo").classList.toggle("active", type === "VIDEO");
+      document.getElementById("tabPhoto").classList.toggle("active", type === "PHOTO");
+      document.getElementById("videoPreview").style.display = type === "VIDEO" ? "block" : "none";
+      document.getElementById("photoPreview").style.display = type === "PHOTO" ? "block" : "none";
+
+      if (type === "VIDEO") {
+        document.getElementById("postTitle").value = "ทายกัน หมูปิ้ง 3 ไม้ + ข้าวเหนียวกี่แคล?";
+        document.getElementById("postCaption").value = "เมนูมื้อเช้าสุดฮิตของชาวออฟฟิศ ทายถูกกันไหม หมูปิ้ง 3 ไม้ + ข้าวเหนียว 1 ห่อ กี่แคล? เช็กง่ายๆ ด้วย GinD กินดี ฟรีบน App Store #GinD #กินดี #นับแคล #อาหารไทย";
+        document.getElementById("durationNote").textContent = "Duration: 15s • Max allowed by creator: " + (creatorInfo.max_video_post_duration_sec || 600) + "s";
+      } else {
+        document.getElementById("postTitle").value = "ปาร์ตี้สิ้นปีนี้ 4 เมนูเคาท์ดาวน์ กี่แคล?";
+        document.getElementById("postCaption").value = "ใกล้คืนข้ามปีแล้ว ชวนดูแคลอรี่ 4 เมนูยอดฮิตบนโต๊ะปาร์ตี้ หมูกระทะ พิซซ่า ไก่ทอด เค้ก ลองเช็กมื้อโปรดด้วย GinD กินดี ฟรีบน App Store #GinD #กินดี #นับแคล #คุมอาหาร";
+        document.getElementById("durationNote").textContent = "Photo Card • 1080×1350 JPEG • Auto-music enabled";
+      }
+      updateFormState();
+    }
+
+    function updateFormState() {
+      const isPhoto = currentMediaType === "PHOTO";
+
+      // Interaction toggles respect creator_info and media type
+      const chkComment = document.getElementById("chkComment");
+      const chkDuet = document.getElementById("chkDuet");
+      const chkStitch = document.getElementById("chkStitch");
+
+      const commentOff = Boolean(creatorInfo.comment_disabled);
+      const duetOff = isPhoto || Boolean(creatorInfo.duet_disabled);
+      const stitchOff = isPhoto || Boolean(creatorInfo.stitch_disabled);
+
+      chkComment.disabled = commentOff;
+      if (commentOff) chkComment.checked = false;
+      document.getElementById("rowComment").classList.toggle("disabled", commentOff);
+
+      chkDuet.disabled = duetOff;
+      if (duetOff) chkDuet.checked = false;
+      document.getElementById("rowDuet").classList.toggle("disabled", duetOff);
+      document.getElementById("duetNote").textContent = isPhoto ? "(Video only)" : (creatorInfo.duet_disabled ? "(Disabled in TikTok settings)" : "");
+
+      chkStitch.disabled = stitchOff;
+      if (stitchOff) chkStitch.checked = false;
+      document.getElementById("rowStitch").classList.toggle("disabled", stitchOff);
+      document.getElementById("stitchNote").textContent = isPhoto ? "(Video only)" : (creatorInfo.stitch_disabled ? "(Disabled in TikTok settings)" : "");
+
+      // Commercial content disclosure
+      const commOn = document.getElementById("commercialToggle").checked;
+      const yourBrand = document.getElementById("chkYourBrand").checked;
+      const branded = document.getElementById("chkBrandedContent").checked;
+      document.getElementById("commercialSub").style.display = commOn ? "block" : "none";
+
+      populatePrivacyOptions();
+
+      const banner = document.getElementById("disclosureBanner");
+      const warn = document.getElementById("commercialWarn");
+      const consent = document.getElementById("consentBox");
+
+      if (commOn) {
+        if (!yourBrand && !branded) {
+          banner.style.display = "none";
+          warn.style.display = "block";
+        } else {
+          warn.style.display = "none";
+          banner.style.display = "block";
+          if (branded) {
+            banner.textContent = "Your " + (isPhoto ? "photo" : "video") + " will be labeled as 'Paid partnership'.";
+          } else {
+            banner.textContent = "Your " + (isPhoto ? "photo" : "video") + " will be labeled as 'Promotional content'.";
+          }
+        }
+      } else {
+        banner.style.display = "none";
+        warn.style.display = "none";
+      }
+
+      if (commOn && branded) {
+        consent.innerHTML = 'By posting, you agree to TikTok\'s <a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a> and <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.';
+      } else {
+        consent.innerHTML = 'By posting, you agree to TikTok\'s <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.';
+      }
+
+      const privacyVal = document.getElementById("privacySelect").value;
+      const commercialValid = !commOn || yourBrand || branded;
+      document.getElementById("publishBtn").disabled = !(isConnected && privacyVal && commercialValid);
+    }
+
+    function setConnected(user, scope, cInfo) {
+      isConnected = true;
+      if (cInfo) creatorInfo = { ...creatorInfo, ...cInfo };
       document.getElementById("connectArea").style.display = "none";
       document.getElementById("connectedArea").style.display = "block";
-      document.getElementById("userName").textContent = "Connected as " + (user.display_name || "@gind.app") + " ✓";
-      document.getElementById("userScopes").textContent = "Granted scopes: " + (scope || "user.info.basic, video.upload");
+      const nick = creatorInfo.creator_nickname || user.display_name || "gind.app";
+      const handle = creatorInfo.creator_username ? "@" + creatorInfo.creator_username : "@gind.app";
+      document.getElementById("userName").textContent = "Connected as " + nick + " ✓";
+      document.getElementById("creatorHandle").textContent = "Posting to TikTok account: " + handle;
+      document.getElementById("userScopes").textContent = "Granted scopes: " + (scope || "user.info.basic, video.upload, video.publish");
       const av = document.getElementById("userAvatar");
-      if (user.avatar_url) { av.src = user.avatar_url; av.style.display = "block"; }
+      const avUrl = creatorInfo.creator_avatar_url || user.avatar_url;
+      if (avUrl) { av.src = avUrl; av.style.display = "block"; }
       else { av.style.display = "none"; }
-      document.getElementById("publishBtn").disabled = false;
-      sessionStorage.setItem("gind_tt_user", JSON.stringify({ user, scope }));
+      if (currentMediaType === "VIDEO") {
+        document.getElementById("durationNote").textContent = "Duration: 15s • Max allowed by creator: " + (creatorInfo.max_video_post_duration_sec || 600) + "s";
+      }
+      sessionStorage.setItem("gind_tt_user", JSON.stringify({ user, scope, creator_info: creatorInfo }));
+      updateFormState();
     }
 
     function disconnect() {
+      isConnected = false;
       sessionStorage.removeItem("gind_tt_user");
       document.getElementById("connectArea").style.display = "block";
       document.getElementById("connectedArea").style.display = "none";
-      document.getElementById("publishBtn").disabled = true;
       document.getElementById("authStatus").className = "status-box";
+      updateFormState();
     }
 
     function startTikTokLogin() {
@@ -276,7 +643,9 @@
         const saved = sessionStorage.getItem("gind_tt_user");
         if (saved) {
           const parsed = JSON.parse(saved);
-          setConnected(parsed.user, parsed.scope);
+          setConnected(parsed.user || {}, parsed.scope, parsed.creator_info);
+        } else {
+          updateFormState();
         }
         return;
       }
@@ -288,7 +657,7 @@
         return;
       }
 
-      showStatus("authStatus", "Completing TikTok OAuth login...", true);
+      showStatus("authStatus", "Completing TikTok OAuth login & loading creator settings...", true);
       try {
         const res = await fetch(API_BASE + "/gind-tt-auth", {
           method: "POST",
@@ -301,7 +670,7 @@
           return;
         }
         document.getElementById("authStatus").className = "status-box";
-        setConnected(data.user || {}, data.scope);
+        setConnected(data.user || {}, data.scope, data.creator_info);
       } catch (e) {
         showStatus("authStatus", "Network error connecting to GinD API: " + e.message, false);
       }
@@ -309,30 +678,50 @@
 
     async function publishToTikTok() {
       const btn = document.getElementById("publishBtn");
+      const privacyLevel = document.getElementById("privacySelect").value;
+      if (!privacyLevel) return;
+
       btn.disabled = true;
-      btn.textContent = "Uploading to TikTok...";
-      showStatus("pubStatus", "Calling TikTok Content Posting API...", true);
+      btn.textContent = "Publishing to TikTok...";
+      showStatus("pubStatus", "Uploading to TikTok Direct Post API... Content may take a few minutes to process and appear on your profile.", true);
+
+      const commOn = document.getElementById("commercialToggle").checked;
+      const mediaUrl = currentMediaType === "VIDEO"
+        ? "https://gind.app/media/GinD_Ep2_GuessCal_MooPing_Leda_1080x1920.mp4"
+        : "https://gind.app/media/GinD_Card_NYE_Party_4Meals_1080x1350.jpg";
+
       try {
         const res = await fetch(API_BASE + "/gind-tt-publish", {
           method: "POST",
           headers: { "Content-Type": "text/plain" },
           body: JSON.stringify({
+            media_type: currentMediaType,
+            media_url: mediaUrl,
             title: document.getElementById("postTitle").value,
             description: document.getElementById("postCaption").value,
-            media_url: "https://gind.app/media/gind_demo_food.jpg"
+            privacy_level: privacyLevel,
+            allow_comment: document.getElementById("chkComment").checked,
+            allow_duet: document.getElementById("chkDuet").checked,
+            allow_stitch: document.getElementById("chkStitch").checked,
+            brand_organic_toggle: commOn && document.getElementById("chkYourBrand").checked,
+            brand_content_toggle: commOn && document.getElementById("chkBrandedContent").checked
           })
         });
         const data = await res.json();
         if (!data.ok) {
           showStatus("pubStatus", "Publish failed: " + (data.error || "Unknown error"), false);
         } else {
-          showStatus("pubStatus", "Success! Draft sent to TikTok Inbox (" + data.status + " • ID: " + data.publish_id + ")", true);
+          showStatus(
+            "pubStatus",
+            "Submitted to TikTok Direct Post (" + data.status + " • Privacy: " + (PRIVACY_LABELS[data.privacy_level] || data.privacy_level) + " • ID: " + data.publish_id + "). Your content may take a few minutes to finish processing and appear on your TikTok profile.",
+            true
+          );
         }
       } catch (e) {
         showStatus("pubStatus", "Network error: " + e.message, false);
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Send Draft to TikTok Inbox";
+        btn.textContent = "Publish to TikTok";
+        updateFormState();
       }
     }
 
