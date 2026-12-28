@@ -1,84 +1,1258 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GinD (กินดี) — Support & App Info</title>
+  <meta name="color-scheme" content="light dark" />
+  <title>GinD กินดี — แอปนับแคล AI อาหารไทย สแกนบาร์โค้ด 7-Eleven &amp; ทำ IF แบบไม่กดดัน</title>
+  <meta name="description" content="ถ่ายรูปอาหารไทย 1–4 มุม สแกนบาร์โค้ด 7-Eleven ฟรี และทำ IF แบบไม่กดดัน พร้อมสะสมแคลไว้กินบุฟเฟต์และซิงก์ Apple Watch ทดลองฟรี 7 วันบน iPhone" />
+  <meta property="og:title" content="GinD กินดี — แอปนับแคล AI อาหารไทย &amp; ทำ IF แบบไม่กดดัน" />
+  <meta property="og:description" content="ถ่ายรูปอาหารไทย AI นับแคลให้ทันที สแกนบาร์โค้ด 7-Eleven ฟรี หมุนวงแหวน IF 24 ชม. และสะสมแคลรายสัปดาห์เผื่อลุยชาบู-หมูกระทะ" />
+  <meta property="og:image" content="https://gind.app/media/site/hero_collage.png" />
+  <meta property="og:url" content="https://gind.app/" />
+  <meta property="og:type" content="website" />
   <style>
-    :root { --bg: #faf9f6; --card: #ffffff; --text: #1c1c1e; --muted: #6e6e73; --accent: #ff7a00; --border: #eceae4; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #0f0f12; --card: #1a1a1f; --text: #f5f5f7; --muted: #a1a1a6; --accent: #ff9500; --border: #2c2c34; }
+    :root {
+      color-scheme: light dark;
+      --bg-light: #fffbf5;
+      --bg-dark: #0f0e11;
+      --surface-light: #ffffff;
+      --surface-dark: #19181d;
+      --surface-2-light: #fff3e4;
+      --surface-2-dark: #242129;
+      --text-light: #1e1510;
+      --text-dark: #f7f4f0;
+      --muted-light: #6b5e54;
+      --muted-dark: #ada39b;
+      --border-light: rgba(120, 72, 32, 0.12);
+      --border-dark: rgba(255, 255, 255, 0.11);
+      --accent: #ff6b00;
+      --accent-soft: rgba(255, 107, 0, 0.13);
+      --green: #169448;
+      --purple: #843ae1;
+      --blue: #2076f5;
+      --pink: #e13a60;
+      --shadow-light: 0 18px 42px rgba(60, 28, 6, 0.08);
+      --shadow-dark: 0 18px 42px rgba(0, 0, 0, 0.42);
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-2: var(--surface-2-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --shadow: var(--shadow-light);
+      accent-color: var(--accent);
     }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-2: var(--surface-2-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --shadow: var(--shadow-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-2: light-dark(var(--surface-2-light), var(--surface-2-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+      }
+    }
+
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
-    .hero { text-align: center; margin-bottom: 32px; }
-    .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(255,122,0,0.14); color: var(--accent); font-weight: 700; font-size: 13px; margin-bottom: 12px; }
-    h1 { margin: 0 0 8px; font-size: 32px; }
-    .sub { color: var(--muted); font-size: 16px; margin: 0; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px; margin-bottom: 18px; }
-    h2 { margin: 0 0 12px; font-size: 19px; }
-    p, li { color: var(--muted); font-size: 15px; }
-    a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    a:hover { text-decoration: underline; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
-    .btn { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; }
-    .btn-sec { background: rgba(255,122,0,0.14); color: var(--accent); }
-    .store-cta { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 22px; }
-    .store-badge { display: inline-block; line-height: 0; transition: transform 0.15s ease, opacity 0.15s ease; }
-    .store-badge:hover { transform: translateY(-1px); opacity: 0.9; text-decoration: none; }
-    .store-badge img { height: 52px; width: auto; }
-    .trial-note { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0; }
-    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 32px; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Sukhumvit Set", "Noto Sans Thai", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Floating Pill Navbar */
+    .nav-wrap {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      padding: 0 16px;
+      margin-top: 12px;
+    }
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--text);
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--muted); transition: color 0.15s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-toggle button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: linear-gradient(135deg, #ff7a00, #ff4d4d); color: #fff; box-shadow: 0 10px 24px rgba(255, 107, 0, 0.28); }
+    .btn-soft { background: var(--accent-soft); color: var(--accent); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 36px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 .hl {
+      color: var(--accent);
+      background-image: linear-gradient(transparent 72%, rgba(255, 174, 0, 0.35) 72%);
+      padding: 0 4px;
+    }
+    .hero p.lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 24px;
+      max-width: 540px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .store-badge img { height: 50px; width: auto; }
+    .trust-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .trust-bar span::before { content: "• "; color: var(--accent); font-weight: 900; }
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-visual img {
+      width: 100%;
+      max-width: 560px;
+      filter: drop-shadow(0 24px 40px rgba(60, 28, 6, 0.14));
+    }
+
+    /* Capability Strip */
+    .cap-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 0 36px;
+    }
+    .cap-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Section Headings */
+    section.block { padding: 54px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 34px; }
+    .sec-head h2 { margin: 0 0 10px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.2; }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 16px; }
+
+    /* Motion Preview Video Showcase */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .video-card video {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+    }
+    .video-cap { padding: 14px 18px 18px; }
+    .video-cap strong { display: block; font-size: 16px; margin-bottom: 4px; }
+    .video-cap span { font-size: 13px; color: var(--muted); }
+
+    /* Pop-Up Slides Visual Gallery */
+    .slides-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .slide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .slide-card:hover { transform: translateY(-4px); }
+    .slide-card img { width: 100%; aspect-ratio: 1290 / 2796; object-fit: cover; }
+    .slide-cap {
+      padding: 14px 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .slide-cap strong { font-size: 15px; display: block; }
+    .slide-cap span { font-size: 12.5px; color: var(--muted); }
+    .zoom-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Mascot Moods Strip */
+    .mascot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .mascot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .mascot-card img {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      border: 3px solid var(--accent);
+    }
+    .mascot-card.zen img { border-color: var(--purple); }
+    .mascot-card.thirsty img { border-color: var(--blue); }
+    .mascot-card.golden img { border-color: #eab308; }
+    .mascot-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .mascot-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Interactive Tools */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .tool-card h3 { margin: 0 0 6px; font-size: 20px; }
+    .tool-card .tool-sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .dish-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .dish-pill {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dish-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .mod-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .mod-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .result-box {
+      background: var(--surface-2);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .kcal-big {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .kcal-big .num { font-size: 36px; font-weight: 900; color: var(--accent); line-height: 1; }
+    .save-tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(22, 148, 72, 0.16);
+      color: var(--green);
+    }
+    .macro-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .macro-pill {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+    .macro-pill small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+    .macro-pill strong { font-size: 17px; }
+    .swap-tip { font-size: 13px; color: var(--text); margin: 0; }
+
+    /* TDEE & IF Form */
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .if-bar {
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(132, 58, 225, 0.25);
+      overflow: hidden;
+      display: flex;
+      margin: 10px 0 8px;
+    }
+    .if-bar .fast-seg { background: linear-gradient(90deg, #843ae1, #c026d3); }
+    .if-bar .eat-seg { background: linear-gradient(90deg, #ff7a00, #ffb020); }
+    .drink-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+    .drink-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .tag-ok { color: var(--green); font-weight: 800; }
+    .tag-no { color: var(--pink); font-weight: 800; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 860px; margin: 0 auto; }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .price-card.featured { border: 2px solid var(--accent); }
+    .pop-ribbon {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .price-amount { font-size: 36px; font-weight: 900; margin: 10px 0 4px; }
+    .price-amount small { font-size: 15px; font-weight: 600; color: var(--muted); }
+    .price-list { list-style: none; padding: 0; margin: 18px 0 22px; display: grid; gap: 10px; font-size: 14.5px; }
+    .price-list li::before { content: "✓ "; color: var(--green); font-weight: 900; }
+
+    /* Changelog */
+    .changelog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .ver-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .ver-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .ver-card ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .ver-card li { margin-bottom: 6px; }
+
+    /* Accordion (Modern Web Guidance native <details>) */
+    .faq-wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    .faq-wrap details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+    }
+    .faq-wrap summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15.5px;
+      cursor: pointer;
+    }
+    .faq-wrap summary::-webkit-details-marker { display: none; }
+    .faq-wrap summary::before {
+      content: "▸";
+      color: var(--accent);
+      font-size: 14px;
+      transition: rotate 0.2s ease;
+      display: inline-block;
+    }
+    .faq-wrap details[open] > summary::before { rotate: 90deg; }
+    .faq-wrap details p { margin: 12px 0 0 22px; color: var(--muted); font-size: 14.5px; }
+
+    /* Lightbox Dialog */
+    dialog.lightbox {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      max-width: min(92vw, 460px);
+      overflow: visible;
+    }
+    dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px); }
+    .lightbox-inner { position: relative; }
+    .lightbox-inner img { border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); }
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 0;
+      background: #fff;
+      color: #111;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0 56px;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 28px; }
+      .hero p.lead { margin-inline: auto; }
+      .hero-ctas, .trust-bar { justify-content: center; }
+      .nav-links { display: none; }
+      .slides-grid, .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mascot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tools-grid, .pricing-grid, .changelog-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .slides-grid, .video-grid { grid-template-columns: 1fr; }
+      .drink-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="hero">
-      <div class="badge">GinD • กินดี</div>
-      <h1>GinD (กินดี)</h1>
-      <p class="sub">AI-Powered Thai &amp; Global Calorie Tracker, Intermittent Fasting &amp; Apple Watch Companion</p>
-      <div class="store-cta">
-        <a class="store-badge" href="https://apps.apple.com/app/id6841039373" target="_blank" rel="noopener" aria-label="Download GinD on the App Store">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us" />
-            <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" />
-          </picture>
-        </a>
-        <p class="trial-note">Free 7-Day Trial · iPhone &amp; Apple Watch</p>
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top">
+        <img src="./media/site/mascot_swaggy.png" alt="GinD mascot" width="34" height="34" />
+        <span>GinD กินดี</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" data-i18n="nav_features">ฟีเจอร์เด่น</a>
+        <a href="#tools" data-i18n="nav_tools">คำนวณแคล &amp; IF ฟรี</a>
+        <a href="#pricing" data-i18n="nav_pricing">ราคา</a>
+        <a href="#changelog" data-i18n="nav_changelog">อัปเดตล่าสุด</a>
+        <a href="#support" data-i18n="nav_support">ช่วยเหลือ</a>
       </div>
-    </div>
-
-    <div class="card">
-      <h2>Contact &amp; Support</h2>
-      <p>Have a question, bug report, subscription inquiry, or feature request? Reach out anytime—we typically respond within 24–48 hours.</p>
-      <div class="links">
-        <a class="btn" href="mailto:gindapp2026@gmail.com">Email: gindapp2026@gmail.com</a>
-        <a class="btn btn-sec" href="https://instagram.com/gind.app" target="_blank" rel="noopener">Instagram @gind.app</a>
-        <a class="btn btn-sec" href="https://tiktok.com/@gind.app" target="_blank" rel="noopener">TikTok @gind.app</a>
-        <a class="btn btn-sec" href="https://www.facebook.com/share/18ib4AhVa6/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook Page</a>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" id="btn-th" class="active">ไทย</button>
+          <button type="button" id="btn-en">EN</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6841039373" target="_blank" rel="noopener" data-i18n="nav_cta">ดาวน์โหลดฟรี</a>
       </div>
-    </div>
-
-    <div class="card">
-      <h2>Quick Help</h2>
-      <ul>
-        <li><strong>Manage or Cancel Subscription:</strong> Open iPhone <em>Settings → Apple Account → Subscriptions → GinD</em>.</li>
-        <li><strong>Restore Purchases:</strong> Open GinD → tap <em>Restore Purchases</em> on the subscription screen.</li>
-        <li><strong>Apple Health Sync:</strong> Open iPhone <em>Settings → Health → Data Access &amp; Devices → GinD</em> and ensure permissions are enabled.</li>
-        <li><strong>Siri Voice Logging:</strong> Say <em>"Hey Siri, log meal in Gin Dee"</em> or <em>"Hey Siri, start fasting in Gin Dee"</em>.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>Legal &amp; Policies</h2>
-      <div class="links">
-        <a class="btn btn-sec" href="./privacy.html">Privacy Policy</a>
-        <a class="btn btn-sec" href="./terms.html">Terms of Use (EULA)</a>
-      </div>
-    </div>
-
-    <footer>© 2026 GinD (กินดี). All rights reserved.</footer>
+    </nav>
   </div>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="pill-badge" data-i18n="hero_badge">GinD v1.2 • iPhone &amp; Apple Watch</div>
+        <h1>
+          <span data-i18n="hero_h1_1">ถ่ายรูปอาหารไทย</span><br />
+          <span class="hl" data-i18n="hero_h1_2">AI นับแคลให้ทันที</span>
+        </h1>
+        <p class="lead" data-i18n="hero_lead">
+          ถ่ายรูปอาหารตามสั่ง 1–4 มุม สแกนบาร์โค้ด 7-Eleven ฟรี ปรับแก้ก่อนบันทึก พร้อมวงแหวน IF 24 ชม. แบบไม่กดดัน และสะสมแคลไว้กินบุฟเฟต์ในแอปเดียว
+        </p>
+        <div class="hero-ctas">
+          <a class="store-badge" href="https://apps.apple.com/app/id6841039373" target="_blank" rel="noopener" aria-label="Download GinD on the App Store">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us" />
+              <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="150" height="50" />
+            </picture>
+          </a>
+          <a class="btn btn-soft" href="#tools" data-i18n="hero_sec_cta">ลองคำนวณแคลอาหารไทยฟรี ↓</a>
+        </div>
+        <div class="trust-bar">
+          <span data-i18n="trust_1">ทดลองฟรี 7 วัน</span>
+          <span data-i18n="trust_2">สแกนบาร์โค้ด 7-Eleven ฟรี</span>
+          <span data-i18n="trust_3">ไม่จำกัดเครดิต AI</span>
+          <span data-i18n="trust_4">ซิงก์ iCloud &amp; Apple Health</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          src="./media/site/hero_collage.png"
+          alt="GinD iOS app preview showing Thai calorie tracker, 24h intermittent fasting dial, weekly calorie bank and Apple Watch"
+          width="1360"
+          height="1180"
+          fetchpriority="high"
+        />
+      </div>
+    </section>
+
+    <!-- Capability Strip -->
+    <div class="cap-strip" aria-label="Key capabilities">
+      <span class="cap-chip">📸 AI 1–4 Photos</span>
+      <span class="cap-chip">🏪 7-Eleven Barcode</span>
+      <span class="cap-chip">⏱️ 24h IF Dial</span>
+      <span class="cap-chip">🛡️ IF Pause &amp; Shields</span>
+      <span class="cap-chip">🍲 Weekly Calorie Bank</span>
+      <span class="cap-chip">⌚ Apple Watch 1-Tap</span>
+      <span class="cap-chip">🔒 Face ID Progress Vault</span>
+      <span class="cap-chip">☁️ Automatic iCloud Sync</span>
+    </div>
+
+    <!-- Live Motion Feature Previews -->
+    <section id="demos" class="block">
+      <div class="sec-head">
+        <h2 data-i18n="demo_h2">ดูการทำงานจริงใน 6 วินาที</h2>
+        <p data-i18n="demo_sub">วิดีโอพรีวิวฟีเจอร์ไฮไลต์ — ถ่ายรูปอาหาร หมุนวงแหวน IF และสะสมแคลซิงก์ Apple Watch</p>
+      </div>
+      <div class="video-grid">
+        <article class="video-card">
+          <video src="./media/site/preview_01_ai_scan.mp4" poster="./media/site/preview_01_ai_scan_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <div class="video-cap">
+            <strong data-i18n="v1_t">AI สแกนอาหาร + ปรับลดแคลสดๆ</strong>
+            <span data-i18n="v1_s">สแกนจานอาหารและเห็นแคลลดทันทีเมื่อปรับน้ำสลัดหรือข้าว</span>
+          </div>
+        </article>
+        <article class="video-card">
+          <video src="./media/site/preview_02_if_dial.mp4" poster="./media/site/preview_02_if_dial_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <div class="video-cap">
+            <strong data-i18n="v2_t">วงแหวน IF 24 ชม. + โหมดพัก IF</strong>
+            <span data-i18n="v2_s">หมุนตั้งเวลาอด-กินง่ายๆ พร้อมโล่ปกป้องสถิติแบบไม่กดดัน</span>
+          </div>
+        </article>
+        <article class="video-card">
+          <video src="./media/site/preview_03_calorie_bank_watch.mp4" poster="./media/site/preview_03_calorie_bank_watch_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <div class="video-cap">
+            <strong data-i18n="v3_t">สะสมแคลบุฟเฟต์ + Apple Watch 1-Tap</strong>
+            <span data-i18n="v3_s">ออมแคลวันธรรมดา และแตะบันทึกเมนูโปรดจากข้อมือทันที</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6 Pop-Up Feature Slides -->
+    <section id="features" class="block">
+      <div class="sec-head">
+        <h2 data-i18n="feat_h2">ครบทุกฟีเจอร์คุมอาหารสไตล์คนไทย</h2>
+        <p data-i18n="feat_sub">แตะที่ภาพเพื่อขยายดูหน้าจอจริงจาก GinD v1.2 — ออกแบบมาให้ใช้งานไว ไม่กดดัน และเข้าใจอาหารไทยจริง</p>
+      </div>
+      <div class="slides-grid" id="slides-grid">
+        <article class="slide-card" data-slide="01_ai_food_scan">
+          <img src="./media/site/01_ai_food_scan_th.jpg" alt="AI Multi-Photo Thai Food Scanner" loading="lazy" width="680" height="1474" />
+          <div class="slide-cap">
+            <div><strong data-i18n="s1_t">ถ่าย 1–4 รูป AI นับแคลเป๊ะ</strong><span data-i18n="s1_s">ปรับแก้ลดข้าว-ไม่เอาหนังก่อนบันทึก</span></div>
+            <span class="zoom-pill" data-i18n="zoom_lbl">ขยาย</span>
+          </div>
+        </article>
+        <article class="slide-card" data-slide="02_barcode_7eleven">
+          <img src="./media/site/02_barcode_7eleven_th.jpg" alt="7-Eleven Barcode Scanner with AI Nutrition Tip" loading="lazy" width="680" height="1474" />
+          <div class="slide-cap">
+            <div><strong data-i18n="s2_t">สแกนบาร์โค้ด 7-Eleven ฟรี</strong><span data-i18n="s2_s">อ่านฉลาก + เตือนน้ำตาล/โซเดียม</span></div>
+            <span class="zoom-pill" data-i18n="zoom_lbl">ขยาย</span>
+          </div>
+        </article>
+        <article class="slide-card" data-slide="03_interactive_if_dial">
+          <img src="./media/site/03_interactive_if_dial_th.jpg" alt="Interactive 24-Hour Intermittent Fasting Dial" loading="lazy" width="680" height="1474" />
+          <div class="slide-cap">
+            <div><strong data-i18n="s3_t">วงแหวน IF 24 ชม. แบบหมุนได้</strong><span data-i18n="s3_s">พัก IF ได้ ไม่เสียสถิติ</span></div>
+            <span class="zoom-pill" data-i18n="zoom_lbl">ขยาย</span>
+          </div>
+        </article>
+        <article class="slide-card" data-slide="04_calorie_plate_coach">
+          <img src="./media/site/04_calorie_plate_coach_th.jpg" alt="Real-time Calorie Budget and AI What to Eat Next" loading="lazy" width="680" height="1474" />
+          <div class="slide-cap">
+            <div><strong data-i18n="s4_t">มื้อนี้กินอะไรดี? (AI แนะนำ)</strong><span data-i18n="s4_s">คัด 3 เมนูไทยที่พอดีแคลที่เหลือ</span></div>
+            <span class="zoom-pill" data-i18n="zoom_lbl">ขยาย</span>
+          </div>
+        </article>
+        <article class="slide-card" data-slide="05_weekly_calorie_bank">
+          <img src="./media/site/05_weekly_calorie_bank_th.jpg" alt="Weekly Calorie Banking and 3 Daily Rings" loading="lazy" width="680" height="1474" />
+          <div class="slide-cap">
+            <div><strong data-i18n="s5_t">สะสมแคลไว้กินบุฟเฟต์</strong><span data-i18n="s5_s">ออมแคลวันธรรมดา ลุยชาบูวันหยุด</span></div>
+            <span class="zoom-pill" data-i18n="zoom_lbl">ขยาย</span>
+          </div>
+        </article>
+        <article class="slide-card" data-slide="06_apple_watch">
+          <img src="./media/site/06_apple_watch_th.jpg" alt="Apple Watch 1-Tap Favorite Meals and Live IF" loading="lazy" width="680" height="1474" />
+          <div class="slide-cap">
+            <div><strong data-i18n="s6_t">Apple Watch 1-Tap บันทึกไว</strong><span data-i18n="s6_s">กดน้ำ +250 mL &amp; เมนูโปรดจากข้อมือ</span></div>
+            <span class="zoom-pill" data-i18n="zoom_lbl">ขยาย</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mascot Moods -->
+    <section class="block">
+      <div class="sec-head">
+        <h2 data-i18n="mascot_h2">รู้จัก "น้องกินดี" เพื่อนร่วมทาง 4 อารมณ์</h2>
+        <p data-i18n="mascot_sub">เปลี่ยนท่าทางตามพฤติกรรมจริงของคุณในแต่ละวัน แบบน่ารัก ไม่ดุ ไม่กดดัน</p>
+      </div>
+      <div class="mascot-grid">
+        <div class="mascot-card">
+          <img src="./media/site/mascot_swaggy.png" alt="Cool & On Track mascot" loading="lazy" width="240" height="240" />
+          <h3 data-i18n="m1_t">ชิลล์ๆ ตามเป้า</h3>
+          <p data-i18n="m1_s">โหมดปกติเมื่อกินและดื่มน้ำสมดุล</p>
+        </div>
+        <div class="mascot-card zen">
+          <img src="./media/site/mascot_zen.png" alt="Zen Fasting mascot" loading="lazy" width="240" height="240" />
+          <h3 data-i18n="m2_t">โหมดทำ IF สงบนิ่ง</h3>
+          <p data-i18n="m2_s">แสดงระหว่างที่กำลังทำ IF อยู่</p>
+        </div>
+        <div class="mascot-card thirsty">
+          <img src="./media/site/mascot_thirsty.png" alt="Time to Hydrate mascot" loading="lazy" width="240" height="240" />
+          <h3 data-i18n="m3_t">อย่าลืมดื่มน้ำนะ</h3>
+          <p data-i18n="m3_s">เตือนเบาๆ เมื่อดื่มน้ำยังไม่ถึง 50%</p>
+        </div>
+        <div class="mascot-card golden">
+          <img src="./media/site/mascot_golden.png" alt="Golden Bowl mascot" loading="lazy" width="240" height="240" />
+          <h3 data-i18n="m4_t">ชามทองคำ ปิดครบ 3 วง!</h3>
+          <p data-i18n="m4_s">ปลดล็อกเมื่อปิดครบทั้ง 3 วงแหวนประจำวัน</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Free Web Tools -->
+    <section id="tools" class="block">
+      <div class="sec-head">
+        <h2 data-i18n="tools_h2">เครื่องมือคำนวณฟรี (ไม่ต้องล็อกอิน)</h2>
+        <p data-i18n="tools_sub">ลองปรับเมนูอาหารตามสั่ง-7-Eleven และวางแผนตาราง IF ของคุณได้ทันที</p>
+      </div>
+      <div class="tools-grid">
+        <!-- Tool 1: Thai Food & 7-Eleven Simulator -->
+        <div class="tool-card">
+          <h3 data-i18n="t1_h3">🍛 คำนวณแคลอาหารตามสั่ง &amp; 7-Eleven</h3>
+          <p class="tool-sub" data-i18n="t1_sub">เลือกเมนูแล้วลองติ๊กปรับข้าว-น้ำมัน-ความหวาน เพื่อดูว่าลดได้กี่แคล</p>
+          <div class="dish-pills" id="dish-pills"></div>
+          <div class="mod-row">
+            <label class="mod-toggle"><input type="checkbox" id="mod-half-rice" /> <span data-i18n="mod_rice">ข้าวครึ่งทัพพี (-110 kcal)</span></label>
+            <label class="mod-toggle"><input type="checkbox" id="mod-less-oil" /> <span data-i18n="mod_oil">ไม่เอาหนัง / น้ำมันน้อย (-95 kcal)</span></label>
+            <label class="mod-toggle"><input type="checkbox" id="mod-boiled-egg" /> <span data-i18n="mod_egg">เปลี่ยนไข่ดาวเป็นไข่ต้ม (-70 kcal)</span></label>
+            <label class="mod-toggle"><input type="checkbox" id="mod-low-sugar" /> <span data-i18n="mod_sugar">หวานน้อย / 0% (-120 kcal)</span></label>
+          </div>
+          <div class="result-box">
+            <div class="kcal-big">
+              <div>
+                <div class="num" id="sim-kcal">620 kcal</div>
+                <small id="sim-name" style="color:var(--muted);font-weight:700;"></small>
+              </div>
+              <span class="save-tag" id="sim-saved" style="display:none;"></span>
+            </div>
+            <div class="macro-bars">
+              <div class="macro-pill"><small>🥩 Protein</small><strong id="sim-p">26g</strong></div>
+              <div class="macro-pill"><small>🍚 Carbs</small><strong id="sim-c">68g</strong></div>
+              <div class="macro-pill"><small>🥑 Fat</small><strong id="sim-f">24g</strong></div>
+            </div>
+            <p class="swap-tip" id="sim-tip"></p>
+          </div>
+        </div>
+
+        <!-- Tool 2: TDEE + 24h IF Window + Drink Checker -->
+        <div class="tool-card">
+          <h3 data-i18n="t2_h3">⏱️ คำนวณแคลรายวัน + ตาราง IF 24 ชม.</h3>
+          <p class="tool-sub" data-i18n="t2_sub">คำนวณงบแคลอรี่ต่อวัน (Mifflin-St Jeor) พร้อมเช็กเครื่องดื่ม "หลุดฟาสต์ไหม?"</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="calc-sex" data-i18n="f_sex">เพศ</label>
+              <select id="calc-sex">
+                <option value="m">ชาย / Male</option>
+                <option value="f">หญิง / Female</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calc-age" data-i18n="f_age">อายุ (ปี)</label>
+              <input id="calc-age" type="number" value="32" min="15" max="90" />
+            </div>
+            <div class="field">
+              <label for="calc-wt" data-i18n="f_wt">น้ำหนัก (กก.)</label>
+              <input id="calc-wt" type="number" value="68" min="35" max="200" />
+            </div>
+            <div class="field">
+              <label for="calc-ht" data-i18n="f_ht">ส่วนสูง (ซม.)</label>
+              <input id="calc-ht" type="number" value="168" min="130" max="220" />
+            </div>
+            <div class="field">
+              <label for="calc-plan" data-i18n="f_plan">แผน IF</label>
+              <select id="calc-plan">
+                <option value="14">14:10 (เริ่มต้น)</option>
+                <option value="16" selected>16:8 (ยอดนิยม)</option>
+                <option value="18">18:6 (จริงจัง)</option>
+                <option value="20">20:4 (ขั้นสูง)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calc-start" data-i18n="f_start">เริ่มอดอาหาร (น.)</label>
+              <input id="calc-start" type="number" value="20" min="0" max="23" />
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div class="kcal-big">
+              <div>
+                <div class="num" id="tdee-kcal">1,650 kcal</div>
+                <small data-i18n="tdee_sub" style="color:var(--muted);font-weight:700;">เป้ารายวันสำหรับลดไขมันแบบยั่งยืน (-400 kcal)</small>
+              </div>
+              <span class="save-tag" id="tdee-protein">🥩 115g โปรตีน</span>
+            </div>
+            <div style="font-size:13.5px;font-weight:700;" id="if-window-label"></div>
+            <div class="if-bar">
+              <div class="fast-seg" id="if-fast-seg" style="width:66.6%"></div>
+              <div class="eat-seg" id="if-eat-seg" style="width:33.4%"></div>
+            </div>
+            <div class="drink-grid" id="drink-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent THB Pricing -->
+    <section id="pricing" class="block">
+      <div class="sec-head">
+        <h2 data-i18n="price_h2">ราคาชัดเจน ไม่มีกั๊กเครดิต AI</h2>
+        <p data-i18n="price_sub">เริ่มใช้ฟรีได้ทันที หรือทดลอง GinD Pro ฟรี 7 วัน ยกเลิกได้ทุกเมื่อใน iPhone Settings</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3 style="margin:0;">GinD Free</h3>
+          <div class="price-amount">฿0 <small data-i18n="p_forever">ฟรีตลอดไป</small></div>
+          <ul class="price-list">
+            <li data-i18n="pf_1">สแกนบาร์โค้ด 7-Eleven &amp; กรอกอาหารเองได้ไม่จำกัด</li>
+            <li data-i18n="pf_2">วงแหวน IF 24 ชม. + โหมดพัก IF &amp; โล่ปกป้องสถิติ</li>
+            <li data-i18n="pf_3">สะสมแคลรายสัปดาห์ + 3 วงแหวนรายวัน + น้องกินดี 4 อารมณ์</li>
+            <li data-i18n="pf_4">ซิงก์ Apple Health, iCloud และ Apple Watch</li>
+            <li data-i18n="pf_5">รูปติดตามหุ่นล็อก Face ID ส่วนตัวในเครื่อง</li>
+          </ul>
+          <a class="btn btn-soft" style="width:100%;" href="https://apps.apple.com/app/id6841039373" target="_blank" rel="noopener" data-i18n="p_start_free">ดาวน์โหลดเริ่มใช้ฟรี</a>
+        </div>
+        <div class="price-card featured">
+          <span class="pop-ribbon" data-i18n="p_pop">ทดลองฟรี 7 วัน</span>
+          <h3 style="margin:0;">GinD Pro ✨</h3>
+          <div class="price-amount">฿699 <small data-i18n="p_year">/ ปี (หรือ ฿99 / เดือน)</small></div>
+          <ul class="price-list">
+            <li data-i18n="pp_1">ถ่ายรูปอาหาร 1–4 มุม วิเคราะห์ด้วย AI ไม่จำกัดเครดิตรายเดือน</li>
+            <li data-i18n="pp_2">"มื้อนี้กินอะไรดี?" AI แนะนำ 3 เมนูไทยตามแคลที่เหลือ</li>
+            <li data-i18n="pp_3">วิเคราะห์สุขภาพเชิงลึก (AI Health Coach) ทั้งหมดที่ผ่านมา</li>
+            <li data-i18n="pp_4">AI อ่านฉลากโภชนาการและสรุปคำแนะนำอาหาร 7-Eleven</li>
+            <li data-i18n="pp_5">แชร์การ์ดอาหารสวยๆ และสรุปรายสัปดาห์สำหรับ IG / LINE</li>
+          </ul>
+          <a class="btn btn-primary" style="width:100%;" href="https://apps.apple.com/app/id6841039373" target="_blank" rel="noopener" data-i18n="p_try_pro">เริ่มทดลองฟรี 7 วันบน iPhone</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public What's New Changelog -->
+    <section id="changelog" class="block">
+      <div class="sec-head">
+        <h2 data-i18n="cl_h2">อัปเดตต่อเนื่อง (What's New)</h2>
+        <p data-i18n="cl_sub">เราพัฒนา GinD อย่างต่อเนื่องตามเสียงตอบรับจากผู้ใช้จริง</p>
+      </div>
+      <div class="changelog-grid">
+        <div class="ver-card">
+          <span class="ver-tag">v1.2 — Latest</span>
+          <h3 style="margin:0 0 8px;font-size:17px;">Thai Lifestyle &amp; Power Tools</h3>
+          <ul>
+            <li>วงแหวน IF 24 ชม. แบบหมุนปรับได้ทีละ 15 นาที (14:10 – 20:4)</li>
+            <li>สแกนบาร์โค้ด 7-Eleven + อ่านฉลากโภชนาการ &amp; AI Tip</li>
+            <li>สะสมแคลรายสัปดาห์ (Weekly Calorie Bank) &amp; การ์ดสรุปรายสัปดาห์</li>
+            <li>Apple Watch 1-Tap บันทึกเมนูโปรดพร้อมรูปภาพ</li>
+            <li>น้องกินดี 4 อารมณ์ + รูปติดตามหุ่นล็อก Face ID</li>
+          </ul>
+        </div>
+        <div class="ver-card">
+          <span class="ver-tag">v1.1</span>
+          <h3 style="margin:0 0 8px;font-size:17px;">iCloud Sync &amp; Humane IF</h3>
+          <ul>
+            <li>ซิงก์ข้อมูลอัตโนมัติผ่าน iCloud (CloudKit) + Backup/Restore</li>
+            <li>ถ่ายรูปอาหารหลายมุม 1–4 รูปในครั้งเดียว</li>
+            <li>"มื้อนี้กินอะไรดี?" AI แนะนำ 3 เมนูไทย</li>
+            <li>โหมดพัก IF (IF Pause) + โล่ปกป้องสถิติ + 3 วงแหวนรายวัน</li>
+          </ul>
+        </div>
+        <div class="ver-card">
+          <span class="ver-tag">v1.0.2</span>
+          <h3 style="margin:0 0 8px;font-size:17px;">Launch Polish</h3>
+          <ul>
+            <li>ป้ายเตือนน้ำตาลสูง / โซเดียมสูง สำหรับอาหารไทย</li>
+            <li>ซิงก์พลังงานเผาผลาญ Apple Health แม่นยำไม่ซ้ำซ้อน</li>
+            <li>Siri Voice Logging ภาษาไทยและอังกฤษ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion (Native <details>) -->
+    <section id="faq" class="block" aria-labelledby="faq-heading">
+      <div class="sec-head">
+        <h2 id="faq-heading" data-i18n="faq_h2">คำถามที่พบบ่อย (FAQ)</h2>
+      </div>
+      <div class="faq-wrap">
+        <details>
+          <summary data-i18n="q1">GinD เข้าใจอาหารตามสั่งไทยและของกินใน 7-Eleven จริงไหม?</summary>
+          <p data-i18n="a1">เข้าใจครับ ออกแบบมาสำหรับอาหารไทยโดยเฉพาะ ทั้งข้าวมันไก่ กะเพรา ก๋วยเตี๋ยวเรือ ชาไทย และยังสแกนบาร์โค้ด 7-Eleven ฟรีได้ทันที หากไม่พบในฐานข้อมูลสามารถถ่ายรูปฉลากโภชนาการด้านหลังซองให้ AI อ่านแทนได้เลย</p>
+        </details>
+        <details>
+          <summary data-i18n="q2">รูปติดตามหุ่น (Progress Photos) ถูกอัปโหลดขึ้นคลาวด์หรือส่งให้ AI ไหม?</summary>
+          <p data-i18n="a2">ไม่เลยครับ รูปติดตามหุ่นถูกเก็บไว้เฉพาะใน iPhone ของคุณเท่านั้น เข้ารหัสระดับไฟล์ (File Protection) ไม่สำรองขึ้น iCloud และล็อกด้วย Face ID ทุกครั้งที่เปิดดู</p>
+        </details>
+        <details>
+          <summary data-i18n="q3">วิธียกเลิกหรือจัดการการสมัครสมาชิก GinD Pro ทำอย่างไร?</summary>
+          <p data-i18n="a3">เปิดแอป Settings บน iPhone → แตะชื่อ Apple Account ด้านบนสุด → Subscriptions → GinD คุณสามารถยกเลิกหรือเปลี่ยนแพ็กเกจได้ทุกเมื่อก่อนหมดช่วงทดลองฟรี 7 วัน</p>
+        </details>
+        <details>
+          <summary data-i18n="q4">ใช้ GinD กับ Apple Watch และ Siri ได้อย่างไร?</summary>
+          <p data-i18n="a4">ติดตั้งแอป GinD บน Apple Watch เพื่อกดดื่มน้ำ +250 mL, แตะบันทึกเมนูโปรด 1-Tap และดูเวลา IF แบบสด หรือพูดว่า "Hey Siri, log meal in Gin Dee" / "Hey Siri, start fasting in Gin Dee"</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Support & Contact -->
+    <section id="support" class="block">
+      <div class="tool-card" style="text-align:center;max-width:760px;margin:0 auto;">
+        <h2 style="margin:0 0 8px;" data-i18n="sup_h2">ติดต่อทีมงาน &amp; ช่องทางติดตาม</h2>
+        <p style="color:var(--muted);margin:0 0 18px;" data-i18n="sup_sub">พบปัญหา อยากแนะนำฟีเจอร์ หรือสอบถามเรื่องสมาชิก ติดต่อเราได้ตลอด ตอบกลับภายใน 24–48 ชม.</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <a class="btn btn-primary btn-sm" href="mailto:support@gind.app">Email: support@gind.app</a>
+          <a class="btn btn-soft btn-sm" href="https://instagram.com/gind.app" target="_blank" rel="noopener">Instagram @gind.app</a>
+          <a class="btn btn-soft btn-sm" href="https://tiktok.com/@gind.app" target="_blank" rel="noopener">TikTok @gind.app</a>
+          <a class="btn btn-soft btn-sm" href="https://www.facebook.com/share/18ib4AhVa6/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook Page</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>© 2026 GinD (กินดี) • gind.app — Made with ❤️ in Thailand</div>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Use (EULA)</a>
+        <a href="mailto:support@gind.app">support@gind.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Lightbox Dialog for Pop-Up Slides -->
+  <dialog class="lightbox" id="slide-lightbox" aria-label="App preview">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+      <img id="lightbox-img" src="" alt="GinD preview enlarged" />
+    </div>
+  </dialog>
+
+  <script>
+    const I18N = {
+      th: {
+        nav_features: "ฟีเจอร์เด่น", nav_tools: "คำนวณแคล & IF ฟรี", nav_pricing: "ราคา", nav_changelog: "อัปเดตล่าสุด", nav_support: "ช่วยเหลือ", nav_cta: "ดาวน์โหลดฟรี",
+        hero_badge: "GinD v1.2 • iPhone & Apple Watch",
+        hero_h1_1: "ถ่ายรูปอาหารไทย", hero_h1_2: "AI นับแคลให้ทันที",
+        hero_lead: "ถ่ายรูปอาหารตามสั่ง 1–4 มุม สแกนบาร์โค้ด 7-Eleven ฟรี ปรับแก้ก่อนบันทึก พร้อมวงแหวน IF 24 ชม. แบบไม่กดดัน และสะสมแคลไว้กินบุฟเฟต์ในแอปเดียว",
+        hero_sec_cta: "ลองคำนวณแคลอาหารไทยฟรี ↓",
+        trust_1: "ทดลองฟรี 7 วัน", trust_2: "สแกนบาร์โค้ด 7-Eleven ฟรี", trust_3: "ไม่จำกัดเครดิต AI", trust_4: "ซิงก์ iCloud & Apple Health",
+        demo_h2: "ดูการทำงานจริงใน 6 วินาที", demo_sub: "วิดีโอพรีวิวฟีเจอร์ไฮไลต์ — ถ่ายรูปอาหาร หมุนวงแหวน IF และสะสมแคลซิงก์ Apple Watch",
+        v1_t: "AI สแกนอาหาร + ปรับลดแคลสดๆ", v1_s: "สแกนจานอาหารและเห็นแคลลดทันทีเมื่อปรับน้ำสลัดหรือข้าว",
+        v2_t: "วงแหวน IF 24 ชม. + โหมดพัก IF", v2_s: "หมุนตั้งเวลาอด-กินง่ายๆ พร้อมโล่ปกป้องสถิติแบบไม่กดดัน",
+        v3_t: "สะสมแคลบุฟเฟต์ + Apple Watch 1-Tap", v3_s: "ออมแคลวันธรรมดา และแตะบันทึกเมนูโปรดจากข้อมือทันที",
+        feat_h2: "ครบทุกฟีเจอร์คุมอาหารสไตล์คนไทย", feat_sub: "แตะที่ภาพเพื่อขยายดูหน้าจอจริงจาก GinD v1.2 — ออกแบบมาให้ใช้งานไว ไม่กดดัน และเข้าใจอาหารไทยจริง",
+        zoom_lbl: "ขยาย",
+        s1_t: "ถ่าย 1–4 รูป AI นับแคลเป๊ะ", s1_s: "ปรับแก้ลดข้าว-ไม่เอาหนังก่อนบันทึก",
+        s2_t: "สแกนบาร์โค้ด 7-Eleven ฟรี", s2_s: "อ่านฉลาก + เตือนน้ำตาล/โซเดียม",
+        s3_t: "วงแหวน IF 24 ชม. แบบหมุนได้", s3_s: "พัก IF ได้ ไม่เสียสถิติ",
+        s4_t: "มื้อนี้กินอะไรดี? (AI แนะนำ)", s4_s: "คัด 3 เมนูไทยที่พอดีแคลที่เหลือ",
+        s5_t: "สะสมแคลไว้กินบุฟเฟต์", s5_s: "ออมแคลวันธรรมดา ลุยชาบูวันหยุด",
+        s6_t: "Apple Watch 1-Tap บันทึกไว", s6_s: "กดน้ำ +250 mL & เมนูโปรดจากข้อมือ",
+        mascot_h2: 'รู้จัก "น้องกินดี" เพื่อนร่วมทาง 4 อารมณ์', mascot_sub: "เปลี่ยนท่าทางตามพฤติกรรมจริงของคุณในแต่ละวัน แบบน่ารัก ไม่ดุ ไม่กดดัน",
+        m1_t: "ชิลล์ๆ ตามเป้า", m1_s: "โหมดปกติเมื่อกินและดื่มน้ำสมดุล",
+        m2_t: "โหมดทำ IF สงบนิ่ง", m2_s: "แสดงระหว่างที่กำลังทำ IF อยู่",
+        m3_t: "อย่าลืมดื่มน้ำนะ", m3_s: "เตือนเบาๆ เมื่อดื่มน้ำยังไม่ถึง 50%",
+        m4_t: "ชามทองคำ ปิดครบ 3 วง!", m4_s: "ปลดล็อกเมื่อปิดครบทั้ง 3 วงแหวนประจำวัน",
+        tools_h2: "เครื่องมือคำนวณฟรี (ไม่ต้องล็อกอิน)", tools_sub: "ลองปรับเมนูอาหารตามสั่ง-7-Eleven และวางแผนตาราง IF ของคุณได้ทันที",
+        t1_h3: "🍛 คำนวณแคลอาหารตามสั่ง & 7-Eleven", t1_sub: "เลือกเมนูแล้วลองติ๊กปรับข้าว-น้ำมัน-ความหวาน เพื่อดูว่าลดได้กี่แคล",
+        mod_rice: "ข้าวครึ่งทัพพี (-110 kcal)", mod_oil: "ไม่เอาหนัง / น้ำมันน้อย (-95 kcal)", mod_egg: "ไข่ต้มแทนไข่ดาว (-70 kcal)", mod_sugar: "หวานน้อย / 0% (-120 kcal)",
+        t2_h3: "⏱️ คำนวณแคลรายวัน + ตาราง IF 24 ชม.", t2_sub: 'คำนวณงบแคลอรี่ต่อวัน (Mifflin-St Jeor) พร้อมเช็กเครื่องดื่ม "หลุดฟาสต์ไหม?"',
+        f_sex: "เพศ", f_age: "อายุ (ปี)", f_wt: "น้ำหนัก (กก.)", f_ht: "ส่วนสูง (ซม.)", f_plan: "แผน IF", f_start: "เริ่มอดอาหาร (น.)",
+        tdee_sub: "เป้ารายวันสำหรับลดไขมันแบบยั่งยืน (-400 kcal)",
+        price_h2: "ราคาชัดเจน ไม่มีกั๊กเครดิต AI", price_sub: "เริ่มใช้ฟรีได้ทันที หรือทดลอง GinD Pro ฟรี 7 วัน ยกเลิกได้ทุกเมื่อใน iPhone Settings",
+        p_forever: "ฟรีตลอดไป", p_pop: "ทดลองฟรี 7 วัน", p_year: "/ ปี (หรือ ฿99 / เดือน)",
+        pf_1: "สแกนบาร์โค้ด 7-Eleven & กรอกอาหารเองได้ไม่จำกัด", pf_2: "วงแหวน IF 24 ชม. + โหมดพัก IF & โล่ปกป้องสถิติ", pf_3: "สะสมแคลรายสัปดาห์ + 3 วงแหวนรายวัน + น้องกินดี 4 อารมณ์", pf_4: "ซิงก์ Apple Health, iCloud และ Apple Watch", pf_5: "รูปติดตามหุ่นล็อก Face ID ส่วนตัวในเครื่อง",
+        p_start_free: "ดาวน์โหลดเริ่มใช้ฟรี",
+        pp_1: "ถ่ายรูปอาหาร 1–4 มุม วิเคราะห์ด้วย AI ไม่จำกัดเครดิตรายเดือน", pp_2: '"มื้อนี้กินอะไรดี?" AI แนะนำ 3 เมนูไทยตามแคลที่เหลือ', pp_3: "วิเคราะห์สุขภาพเชิงลึก (AI Health Coach) ทั้งหมดที่ผ่านมา", pp_4: "AI อ่านฉลากโภชนาการและสรุปคำแนะนำอาหาร 7-Eleven", pp_5: "แชร์การ์ดอาหารสวยๆ และสรุปรายสัปดาห์สำหรับ IG / LINE",
+        p_try_pro: "เริ่มทดลองฟรี 7 วันบน iPhone",
+        cl_h2: "อัปเดตต่อเนื่อง (What's New)", cl_sub: "เราพัฒนา GinD อย่างต่อเนื่องตามเสียงตอบรับจากผู้ใช้จริง",
+        faq_h2: "คำถามที่พบบ่อย (FAQ)",
+        q1: "GinD เข้าใจอาหารตามสั่งไทยและของกินใน 7-Eleven จริงไหม?", a1: "เข้าใจครับ ออกแบบมาสำหรับอาหารไทยโดยเฉพาะ ทั้งข้าวมันไก่ กะเพรา ก๋วยเตี๋ยวเรือ ชาไทย และยังสแกนบาร์โค้ด 7-Eleven ฟรีได้ทันที หากไม่พบในฐานข้อมูลสามารถถ่ายรูปฉลากโภชนาการด้านหลังซองให้ AI อ่านแทนได้เลย",
+        q2: "รูปติดตามหุ่น (Progress Photos) ถูกอัปโหลดขึ้นคลาวด์หรือส่งให้ AI ไหม?", a2: "ไม่เลยครับ รูปติดตามหุ่นถูกเก็บไว้เฉพาะใน iPhone ของคุณเท่านั้น เข้ารหัสระดับไฟล์ (File Protection) ไม่สำรองขึ้น iCloud และล็อกด้วย Face ID ทุกครั้งที่เปิดดู",
+        q3: "วิธียกเลิกหรือจัดการการสมัครสมาชิก GinD Pro ทำอย่างไร?", a3: "เปิดแอป Settings บน iPhone → แตะชื่อ Apple Account ด้านบนสุด → Subscriptions → GinD คุณสามารถยกเลิกหรือเปลี่ยนแพ็กเกจได้ทุกเมื่อก่อนหมดช่วงทดลองฟรี 7 วัน",
+        q4: "ใช้ GinD กับ Apple Watch และ Siri ได้อย่างไร?", a4: 'ติดตั้งแอป GinD บน Apple Watch เพื่อกดดื่มน้ำ +250 mL, แตะบันทึกเมนูโปรด 1-Tap และดูเวลา IF แบบสด หรือพูดว่า "Hey Siri, log meal in Gin Dee" / "Hey Siri, start fasting in Gin Dee"',
+        sup_h2: "ติดต่อทีมงาน & ช่องทางติดตาม", sup_sub: "พบปัญหา อยากแนะนำฟีเจอร์ หรือสอบถามเรื่องสมาชิก ติดต่อเราได้ตลอด ตอบกลับภายใน 24–48 ชม."
+      },
+      en: {
+        nav_features: "Features", nav_tools: "Free Calculators", nav_pricing: "Pricing", nav_changelog: "What's New", nav_support: "Support", nav_cta: "Download Free",
+        hero_badge: "GinD v1.2 • iPhone & Apple Watch",
+        hero_h1_1: "Snap Thai & Global Meals", hero_h1_2: "AI Counts Every Kcal",
+        hero_lead: "Snap 1–4 meal photos, scan 7-Eleven barcodes free, review before saving, and pair with a calm 24h IF dial & Weekly Calorie Bank in one iPhone + Apple Watch app.",
+        hero_sec_cta: "Try Free Calorie & IF Tools ↓",
+        trust_1: "7-Day Free Trial", trust_2: "Free Barcode Scanner", trust_3: "No AI Credit Caps", trust_4: "iCloud & Apple Health Sync",
+        demo_h2: "See GinD in Action (6s Previews)", demo_sub: "Watch AI food scanning, interactive 24h IF dial dragging, and Weekly Calorie Bank + Apple Watch 1-Tap sync.",
+        v1_t: "AI Scan + Live Smart Swap", v1_s: "Instant macro breakdown with live calorie savings as you tweak portions.",
+        v2_t: "Interactive 24h IF Dial + Pause", v2_s: "Drag your fasting window and pause anytime without losing your streak.",
+        v3_t: "Weekly Calorie Bank + Watch 1-Tap", v3_s: "Bank weekday calories for buffets and log favorites straight from your wrist.",
+        feat_h2: "Built for Real Thai & Everyday Eating", feat_sub: "Tap any preview to zoom — real screens from GinD v1.2 designed for speed, accuracy, and zero-guilt consistency.",
+        zoom_lbl: "Zoom",
+        s1_t: "Snap 1–4 Photos, AI Counts", s1_s: "Review portions, rice & oils before saving",
+        s2_t: "Free 7-Eleven Barcode Scan", s2_s: "Exact label facts + sugar/sodium AI tip",
+        s3_t: "Interactive 24h IF Dial", s3_s: "14:10–20:4 with Humane IF Pause",
+        s4_t: "What Should I Eat Next?", s4_s: "AI picks 3 meals matching left calories",
+        s5_t: "Weekly Calorie Banking", s5_s: "Save weekday kcal for weekend buffets",
+        s6_t: "Apple Watch 1-Tap Logging", s6_s: "+250 mL water & favorite meals on wrist",
+        mascot_h2: 'Meet "Nong GinD" — 4 Dynamic Moods', mascot_sub: "Your friendly rice-bowl companion reacts to your real daily rhythm without guilt-tripping.",
+        m1_t: "Cool & On Track", m1_s: "Default vibe when you're balanced",
+        m2_t: "Zen Fasting", m2_s: "Active while an IF fast is running",
+        m3_t: "Time to Hydrate", m3_s: "Gentle nudge when water is below 50%",
+        m4_t: "Golden Bowl!", m4_s: "Unlocked when all 3 daily rings close",
+        tools_h2: "Free Interactive Tools (No Sign-Up)", tools_sub: "Simulate Thai street food & 7-Eleven swaps or plan your 24h IF schedule right here.",
+        t1_h3: "🍛 Thai Street Food & 7-Eleven Simulator", t1_sub: "Pick a dish and toggle rice, oil, egg, or sweetness to see instant calorie savings.",
+        mod_rice: "Half Rice (-110 kcal)", mod_oil: "No Skin / Less Oil (-95 kcal)", mod_egg: "Boiled vs. Fried Egg (-70 kcal)", mod_sugar: "Low / 0% Sugar (-120 kcal)",
+        t2_h3: "⏱️ Daily Calorie & 24h IF Planner", t2_sub: 'Mifflin-St Jeor calorie target + instant "Does this break my fast?" drink checker.',
+        f_sex: "Sex", f_age: "Age", f_wt: "Weight (kg)", f_ht: "Height (cm)", f_plan: "IF Plan", f_start: "Start Fast (Hour)",
+        tdee_sub: "Sustainable fat-loss daily budget (-400 kcal)",
+        price_h2: "Simple Pricing. Zero AI Credit Anxiety.", price_sub: "Start free forever or try GinD Pro free for 7 days — cancel anytime in iPhone Settings.",
+        p_forever: "Free forever", p_pop: "7-Day Free Trial", p_year: "/ year (or ฿99 / mo)",
+        pf_1: "Unlimited 7-Eleven barcode scans & manual logging", pf_2: "24h IF dial + Humane IF Pause & Streak Shields", pf_3: "Weekly Calorie Bank + 3 Daily Rings + 4 Mascot Moods", pf_4: "Apple Health, automatic iCloud & Apple Watch sync", pf_5: "Face ID–locked private on-device Progress Photos",
+        p_start_free: "Download & Start Free",
+        pp_1: "Multi-photo (1–4) AI meal analysis with no monthly credit caps", pp_2: '"What Should I Eat Next?" AI meal suggestions', pp_3: "Full All-Time AI Health Coach report", pp_4: "AI nutrition-label OCR & 7-Eleven tips", pp_5: "Shareable Meal Cards & Weekly Recap for IG / LINE",
+        p_try_pro: "Start 7-Day Free Trial on iPhone",
+        cl_h2: "Public Changelog (What's New)", cl_sub: "Actively shipped based on real user feedback.",
+        faq_h2: "Frequently Asked Questions",
+        q1: "Does GinD really understand Thai street food & 7-Eleven items?", a1: "Yes — GinD is tuned specifically for Thai dishes (Pad Kra Pao, Khao Man Gai, Boat Noodles, Thai Tea) and includes a free barcode scanner with AI nutrition-label fallback for 7-Eleven items.",
+        q2: "Are Progress Photos uploaded to iCloud or sent to AI?", a2: "Never. Progress Photos are stored strictly on your iPhone with iOS File Protection, excluded from iCloud backups, and locked behind Face ID.",
+        q3: "How do I manage or cancel my GinD Pro subscription?", a3: "Open iPhone Settings → Apple Account → Subscriptions → GinD. You can switch or cancel anytime before the 7-day free trial ends.",
+        q4: "How do Apple Watch & Siri work with GinD?", a4: 'Install GinD on Apple Watch to log +250 mL water, tap your top 5 favorite meals in 1 tap, and view your live IF timer — or ask "Hey Siri, log meal in Gin Dee".',
+        sup_h2: "Contact & Community", sup_sub: "Questions, bug reports, or feature requests? Reach out anytime — we reply within 24–48 hours."
+      }
+    };
+
+    const DISHES = [
+      { id: "kaprao", th: "ข้าวกะเพราหมูสับไข่ดาว", en: "Pad Kra Pao + Fried Egg", kcal: 640, p: 26, c: 68, f: 28, tipTh: "เปลี่ยนไข่ดาวเป็นไข่ต้ม + ขอข้าวครึ่งทัพพี ประหยัดได้ทันที 180 kcal!", tipEn: "Swap fried egg for boiled egg + half rice to save 180 kcal instantly." },
+      { id: "khaomangai", th: "ข้าวมันไก่ต้ม", en: "Hainanese Chicken Rice", kcal: 595, p: 28, c: 66, f: 24, tipTh: "สั่งไม่เอาหนัง + ข้าวสวยแทนข้าวมัน ลดไขมันได้เกือบครึ่ง!", tipEn: "Ask for no skin + plain steamed rice to cut nearly half the fat." },
+      { id: "khamoo", th: "ข้าวขาหมู (เนื้อ+หนัง)", en: "Braised Pork Leg Rice", kcal: 710, p: 29, c: 68, f: 34, tipTh: "เลือกเนื้อล้วนไม่เอาหนัง + แยกน้ำราด ประหยัดได้กว่า 200 kcal", tipEn: "Order lean meat without skin + sauce on the side to save 200+ kcal." },
+      { id: "somtam", th: "ส้มตำไทย + คอหมูย่าง", en: "Som Tam + Grilled Pork Neck", kcal: 540, p: 24, c: 42, f: 28, tipTh: "เปลี่ยนคอหมูย่างเป็นไก่ย่างลอกหนัง ได้โปรตีนเพิ่มและลดไขมันได้เยอะ", tipEn: "Swap pork neck for skinless grilled chicken for higher protein & less fat." },
+      { id: "chicken711", th: "อกไก่นุ่ม 7-Eleven (90g)", en: "7-Eleven Chicken Breast (90g)", kcal: 97, p: 21, c: 2, f: 2, tipTh: "โปรตีนสูงมากและแคลต่ำ เหมาะเติมโปรตีนมื้อเย็น แต่ควรดื่มน้ำตามเพราะโซเดียมสูง", tipEn: "Ultra-lean 21g protein for 97 kcal — drink extra water due to sodium." },
+      { id: "ezygo", th: "ข้าวเหนียวหมูทอด 7-Eleven", en: "7-Eleven Fried Pork Sticky Rice", kcal: 270, p: 13, c: 44, f: 5, tipTh: "อิ่มกำลังดี 270 แคล จับคู่กับไข่ต้ม 7-Eleven อีก 1 ฟองจะอยู่ท้องนานขึ้น", tipEn: "Compact 270 kcal meal — pair with a 7-Eleven boiled egg for staying power." },
+      { id: "thaitea", th: "ชาไทยเย็น (หวานปกติ)", en: "Iced Thai Milk Tea", kcal: 320, p: 4, c: 48, f: 12, tipTh: "สั่งหวาน 25% หรือไม่ใส่นมข้นหวาน ลดน้ำตาลลงได้เกิน 120 kcal", tipEn: "Order 25% sweetness or no condensed milk to cut 120+ kcal of sugar." },
+      { id: "matcha", th: "มัทฉะลาเต้เย็น", en: "Iced Matcha Latte", kcal: 245, p: 7, c: 34, f: 8, tipTh: "เปลี่ยนเป็นนมโอ๊ตไม่หวาน + หวาน 0% เหลือแค่ ~110 kcal!", tipEn: "Switch to unsweetened milk + 0% sugar to drop to ~110 kcal." }
+    ];
+
+    const DRINKS = [
+      { th: "น้ำเปล่า / โซดา", en: "Water / Sparkling", ok: true },
+      { th: "อเมริกาโน่ไม่หวาน", en: "Black Coffee (0%)", ok: true },
+      { th: "ชาเขียวไม่หวาน", en: "Unsweetened Tea", ok: true },
+      { th: "เกลือแร่ 0 แคล", en: "Zero-Cal Electrolytes", ok: true },
+      { th: "ชาไทยหวานน้อย", en: "Iced Thai Tea", ok: false },
+      { th: "มัทฉะลาเต้", en: "Matcha Latte", ok: false },
+      { th: "นมถั่วเหลือง", en: "Soy Milk", ok: false },
+      { th: "น้ำผลไม้สด", en: "Fresh Fruit Juice", ok: false }
+    ];
+
+    let currentLang = localStorage.getItem("gind_lang") || "th";
+    let selectedDishId = "kaprao";
+
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("gind_lang", lang);
+      document.documentElement.lang = lang;
+      document.getElementById("btn-th").classList.toggle("active", lang === "th");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll(".slide-card").forEach(card => {
+        const slug = card.getAttribute("data-slide");
+        const img = card.querySelector("img");
+        img.src = `./media/site/${slug}_${lang}.jpg`;
+      });
+
+      renderDishPills();
+      updateSimulator();
+      updateTDEE();
+    }
+
+    function renderDishPills() {
+      const wrap = document.getElementById("dish-pills");
+      wrap.innerHTML = "";
+      DISHES.forEach(d => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "dish-pill" + (d.id === selectedDishId ? " active" : "");
+        b.textContent = currentLang === "th" ? d.th : d.en;
+        b.onclick = () => {
+          selectedDishId = d.id;
+          renderDishPills();
+          updateSimulator();
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    function updateSimulator() {
+      const dish = DISHES.find(d => d.id === selectedDishId) || DISHES[0];
+      let saved = 0;
+      let p = dish.p, c = dish.c, f = dish.f;
+      if (document.getElementById("mod-half-rice").checked) { saved += 110; c = Math.max(0, c - 26); }
+      if (document.getElementById("mod-less-oil").checked) { saved += 95; f = Math.max(0, f - 10); }
+      if (document.getElementById("mod-boiled-egg").checked) { saved += 70; f = Math.max(0, f - 7); }
+      if (document.getElementById("mod-low-sugar").checked) { saved += 120; c = Math.max(0, c - 28); }
+
+      const finalKcal = Math.max(50, dish.kcal - saved);
+      document.getElementById("sim-kcal").textContent = `${finalKcal} kcal`;
+      document.getElementById("sim-name").textContent = currentLang === "th" ? dish.th : dish.en;
+      document.getElementById("sim-p").textContent = `${p}g`;
+      document.getElementById("sim-c").textContent = `${c}g`;
+      document.getElementById("sim-f").textContent = `${f}g`;
+      document.getElementById("sim-tip").textContent = "💡 " + (currentLang === "th" ? dish.tipTh : dish.tipEn);
+
+      const tag = document.getElementById("sim-saved");
+      if (saved > 0) {
+        tag.style.display = "inline-block";
+        tag.textContent = currentLang === "th" ? `ลดได้ -${saved} kcal!` : `Saved -${saved} kcal!`;
+      } else {
+        tag.style.display = "none";
+      }
+    }
+
+    function updateTDEE() {
+      const sex = document.getElementById("calc-sex").value;
+      const age = Math.max(15, Number(document.getElementById("calc-age").value) || 30);
+      const wt = Math.max(35, Number(document.getElementById("calc-wt").value) || 68);
+      const ht = Math.max(130, Number(document.getElementById("calc-ht").value) || 168);
+      const fastH = Number(document.getElementById("calc-plan").value) || 16;
+      const startH = ((Number(document.getElementById("calc-start").value) || 20) % 24 + 24) % 24;
+
+      const bmr = 10 * wt + 6.25 * ht - 5 * age + (sex === "m" ? 5 : -161);
+      const tdee = Math.round(bmr * 1.45);
+      const target = Math.max(1200, Math.round((tdee - 400) / 10) * 10);
+      const protein = Math.round(wt * 1.6);
+
+      const eatStartH = (startH + fastH) % 24;
+      const pad2 = n => String(n).padStart(2, "0") + ":00";
+
+      document.getElementById("tdee-kcal").textContent = `${target.toLocaleString()} kcal`;
+      document.getElementById("tdee-protein").textContent = currentLang === "th" ? `🥩 โปรตีน ${protein}g/วัน` : `🥩 ${protein}g Protein`;
+      document.getElementById("if-window-label").textContent = currentLang === "th"
+        ? `🌙 เริ่มอด ${pad2(startH)}  →  🍽️ เริ่มกิน ${pad2(eatStartH)} (อด ${fastH} ชม. / กิน ${24 - fastH} ชม.)`
+        : `🌙 Fast ${pad2(startH)}  →  🍽️ Eat ${pad2(eatStartH)} (${fastH}h fast / ${24 - fastH}h eat)`;
+
+      document.getElementById("if-fast-seg").style.width = `${(fastH / 24) * 100}%`;
+      document.getElementById("if-eat-seg").style.width = `${((24 - fastH) / 24) * 100}%`;
+
+      const dg = document.getElementById("drink-grid");
+      dg.innerHTML = DRINKS.map(dr => {
+        const name = currentLang === "th" ? dr.th : dr.en;
+        const status = dr.ok
+          ? `<span class="tag-ok">${currentLang === "th" ? "ไม่หลุด ✓" : "Safe ✓"}</span>`
+          : `<span class="tag-no">${currentLang === "th" ? "หลุดฟาสต์ ✕" : "Breaks IF ✕"}</span>`;
+        return `<div class="drink-item"><span>${name}</span>${status}</div>`;
+      }).join("");
+    }
+
+    // Lightbox modal for zooming pop-up slides
+    const dlg = document.getElementById("slide-lightbox");
+    const dlgImg = document.getElementById("lightbox-img");
+    document.querySelectorAll(".slide-card").forEach(card => {
+      card.addEventListener("click", () => {
+        dlgImg.src = card.querySelector("img").src;
+        dlg.showModal();
+      });
+    });
+    document.getElementById("lightbox-close").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+    document.getElementById("btn-th").addEventListener("click", () => applyLang("th"));
+    document.getElementById("btn-en").addEventListener("click", () => applyLang("en"));
+    ["mod-half-rice", "mod-less-oil", "mod-boiled-egg", "mod-low-sugar"].forEach(id => {
+      document.getElementById(id).addEventListener("change", updateSimulator);
+    });
+    ["calc-sex", "calc-age", "calc-wt", "calc-ht", "calc-plan", "calc-start"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateTDEE);
+      document.getElementById(id).addEventListener("change", updateTDEE);
+    });
+
+    applyLang(currentLang);
+  </script>
 </body>
 </html>
