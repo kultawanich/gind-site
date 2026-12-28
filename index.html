@@ -69,7 +69,8 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    section[id] { scroll-margin-top: 88px; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Sukhumvit Set", "Noto Sans Thai", "Segoe UI", sans-serif;
@@ -623,7 +624,7 @@
     <!-- Hero -->
     <section class="hero">
       <div>
-        <div class="pill-badge" data-i18n="hero_badge">GinD v1.2 • iPhone &amp; Apple Watch</div>
+        <div class="pill-badge" data-i18n="hero_badge">GinD กินดี • iPhone &amp; Apple Watch</div>
         <h1>
           <span data-i18n="hero_h1_1">ถ่ายรูปอาหารไทย</span><br />
           <span class="hl" data-i18n="hero_h1_2">AI นับแคลให้ทันที</span>
@@ -706,7 +707,7 @@
     <section id="features" class="block">
       <div class="sec-head">
         <h2 data-i18n="feat_h2">ครบทุกฟีเจอร์คุมอาหารสไตล์คนไทย</h2>
-        <p data-i18n="feat_sub">แตะที่ภาพเพื่อขยายดูหน้าจอจริงจาก GinD v1.2 — ออกแบบมาให้ใช้งานไว ไม่กดดัน และเข้าใจอาหารไทยจริง</p>
+        <p data-i18n="feat_sub">แตะที่ภาพเพื่อขยายดูหน้าจอจริงของ GinD — ออกแบบมาให้ใช้งานไว ไม่กดดัน และเข้าใจอาหารไทยจริง</p>
       </div>
       <div class="slides-grid" id="slides-grid">
         <article class="slide-card" data-slide="01_ai_food_scan">
@@ -920,18 +921,17 @@
       </div>
       <div class="changelog-grid">
         <div class="ver-card">
-          <span class="ver-tag">v1.2 — Latest</span>
-          <h3 style="margin:0 0 8px;font-size:17px;">Thai Lifestyle &amp; Power Tools</h3>
+          <span class="ver-tag" style="background:rgba(22,148,72,0.14);color:var(--green);" data-i18n="v102_tag">v1.0.2 — Live on App Store</span>
+          <h3 style="margin:0 0 8px;font-size:17px;">Current App Store Release</h3>
           <ul>
-            <li>วงแหวน IF 24 ชม. แบบหมุนปรับได้ทีละ 15 นาที (14:10 – 20:4)</li>
-            <li>สแกนบาร์โค้ด 7-Eleven + อ่านฉลากโภชนาการ &amp; AI Tip</li>
-            <li>สะสมแคลรายสัปดาห์ (Weekly Calorie Bank) &amp; การ์ดสรุปรายสัปดาห์</li>
-            <li>Apple Watch 1-Tap บันทึกเมนูโปรดพร้อมรูปภาพ</li>
-            <li>น้องกินดี 4 อารมณ์ + รูปติดตามหุ่นล็อก Face ID</li>
+            <li>ถ่ายรูปหรือพิมพ์เมนูอาหารไทย AI นับแคลอรี่และมาโครทันที</li>
+            <li>ป้ายเตือนน้ำตาลสูง / โซเดียมสูง สำหรับอาหารไทย</li>
+            <li>ซิงก์พลังงานเผาผลาญ Apple Health แม่นยำไม่ซ้ำซ้อน</li>
+            <li>Siri Voice Logging ภาษาไทยและอังกฤษ</li>
           </ul>
         </div>
         <div class="ver-card">
-          <span class="ver-tag">v1.1</span>
+          <span class="ver-tag" data-i18n="v11_tag">v1.1 — Launching Jan 1, 2027</span>
           <h3 style="margin:0 0 8px;font-size:17px;">iCloud Sync &amp; Humane IF</h3>
           <ul>
             <li>ซิงก์ข้อมูลอัตโนมัติผ่าน iCloud (CloudKit) + Backup/Restore</li>
@@ -941,12 +941,14 @@
           </ul>
         </div>
         <div class="ver-card">
-          <span class="ver-tag">v1.0.2</span>
-          <h3 style="margin:0 0 8px;font-size:17px;">Launch Polish</h3>
+          <span class="ver-tag" style="background:rgba(132,58,225,0.14);color:var(--purple);" data-i18n="v12_tag">v1.2 — Coming Soon (TestFlight)</span>
+          <h3 style="margin:0 0 8px;font-size:17px;">Thai Lifestyle &amp; Power Tools</h3>
           <ul>
-            <li>ป้ายเตือนน้ำตาลสูง / โซเดียมสูง สำหรับอาหารไทย</li>
-            <li>ซิงก์พลังงานเผาผลาญ Apple Health แม่นยำไม่ซ้ำซ้อน</li>
-            <li>Siri Voice Logging ภาษาไทยและอังกฤษ</li>
+            <li>วงแหวน IF 24 ชม. แบบหมุนปรับได้ทีละ 15 นาที (14:10 – 20:4)</li>
+            <li>สแกนบาร์โค้ด 7-Eleven + อ่านฉลากโภชนาการ &amp; AI Tip</li>
+            <li>สะสมแคลรายสัปดาห์ (Weekly Calorie Bank) &amp; การ์ดสรุปรายสัปดาห์</li>
+            <li>Apple Watch 1-Tap บันทึกเมนูโปรดพร้อมรูปภาพ</li>
+            <li>น้องกินดี 4 อารมณ์ + รูปติดตามหุ่นล็อก Face ID</li>
           </ul>
         </div>
       </div>
@@ -1015,7 +1017,7 @@
     const I18N = {
       th: {
         nav_features: "ฟีเจอร์เด่น", nav_tools: "คำนวณแคล & IF ฟรี", nav_pricing: "ราคา", nav_changelog: "อัปเดตล่าสุด", nav_support: "ช่วยเหลือ", nav_cta: "ดาวน์โหลดฟรี",
-        hero_badge: "GinD v1.2 • iPhone & Apple Watch",
+        hero_badge: "GinD กินดี • iPhone & Apple Watch",
         hero_h1_1: "ถ่ายรูปอาหารไทย", hero_h1_2: "AI นับแคลให้ทันที",
         hero_lead: "ถ่ายรูปอาหารตามสั่ง 1–4 มุม สแกนบาร์โค้ด 7-Eleven ฟรี ปรับแก้ก่อนบันทึก พร้อมวงแหวน IF 24 ชม. แบบไม่กดดัน และสะสมแคลไว้กินบุฟเฟต์ในแอปเดียว",
         hero_sec_cta: "ลองคำนวณแคลอาหารไทยฟรี ↓",
@@ -1024,7 +1026,7 @@
         v1_t: "AI สแกนอาหาร + ปรับลดแคลสดๆ", v1_s: "สแกนจานอาหารและเห็นแคลลดทันทีเมื่อปรับน้ำสลัดหรือข้าว",
         v2_t: "วงแหวน IF 24 ชม. + โหมดพัก IF", v2_s: "หมุนตั้งเวลาอด-กินง่ายๆ พร้อมโล่ปกป้องสถิติแบบไม่กดดัน",
         v3_t: "สะสมแคลบุฟเฟต์ + Apple Watch 1-Tap", v3_s: "ออมแคลวันธรรมดา และแตะบันทึกเมนูโปรดจากข้อมือทันที",
-        feat_h2: "ครบทุกฟีเจอร์คุมอาหารสไตล์คนไทย", feat_sub: "แตะที่ภาพเพื่อขยายดูหน้าจอจริงจาก GinD v1.2 — ออกแบบมาให้ใช้งานไว ไม่กดดัน และเข้าใจอาหารไทยจริง",
+        feat_h2: "ครบทุกฟีเจอร์คุมอาหารสไตล์คนไทย", feat_sub: "แตะที่ภาพเพื่อขยายดูหน้าจอจริงของ GinD — ออกแบบมาให้ใช้งานไว ไม่กดดัน และเข้าใจอาหารไทยจริง",
         zoom_lbl: "ขยาย",
         s1_t: "ถ่าย 1–4 รูป AI นับแคลเป๊ะ", s1_s: "ปรับแก้ลดข้าว-ไม่เอาหนังก่อนบันทึก",
         s2_t: "สแกนบาร์โค้ด 7-Eleven ฟรี", s2_s: "อ่านฉลาก + เตือนน้ำตาล/โซเดียม",
@@ -1050,6 +1052,7 @@
         pp_1: "ถ่ายรูปอาหาร 1–4 มุม วิเคราะห์ด้วย AI ไม่จำกัดเครดิตรายเดือน", pp_2: '"มื้อนี้กินอะไรดี?" AI แนะนำ 3 เมนูไทยตามแคลที่เหลือ', pp_3: "วิเคราะห์สุขภาพเชิงลึก (AI Health Coach) ทั้งหมดที่ผ่านมา", pp_4: "AI อ่านฉลากโภชนาการและสรุปคำแนะนำอาหาร 7-Eleven", pp_5: "แชร์การ์ดอาหารสวยๆ และสรุปรายสัปดาห์สำหรับ IG / LINE",
         p_try_pro: "เริ่มทดลองฟรี 7 วันบน iPhone",
         cl_h2: "อัปเดตต่อเนื่อง (What's New)", cl_sub: "เราพัฒนา GinD อย่างต่อเนื่องตามเสียงตอบรับจากผู้ใช้จริง",
+        v102_tag: "v1.0.2 — เปิดให้โหลดแล้ววันนี้", v11_tag: "v1.1 — เปิดตัว 1 ม.ค. 2027", v12_tag: "v1.2 — เร็วๆ นี้ (TestFlight Beta)",
         faq_h2: "คำถามที่พบบ่อย (FAQ)",
         q1: "GinD เข้าใจอาหารตามสั่งไทยและของกินใน 7-Eleven จริงไหม?", a1: "เข้าใจครับ ออกแบบมาสำหรับอาหารไทยโดยเฉพาะ ทั้งข้าวมันไก่ กะเพรา ก๋วยเตี๋ยวเรือ ชาไทย และยังสแกนบาร์โค้ด 7-Eleven ฟรีได้ทันที หากไม่พบในฐานข้อมูลสามารถถ่ายรูปฉลากโภชนาการด้านหลังซองให้ AI อ่านแทนได้เลย",
         q2: "รูปติดตามหุ่น (Progress Photos) ถูกอัปโหลดขึ้นคลาวด์หรือส่งให้ AI ไหม?", a2: "ไม่เลยครับ รูปติดตามหุ่นถูกเก็บไว้เฉพาะใน iPhone ของคุณเท่านั้น เข้ารหัสระดับไฟล์ (File Protection) ไม่สำรองขึ้น iCloud และล็อกด้วย Face ID ทุกครั้งที่เปิดดู",
@@ -1059,7 +1062,7 @@
       },
       en: {
         nav_features: "Features", nav_tools: "Free Calculators", nav_pricing: "Pricing", nav_changelog: "What's New", nav_support: "Support", nav_cta: "Download Free",
-        hero_badge: "GinD v1.2 • iPhone & Apple Watch",
+        hero_badge: "GinD • iPhone & Apple Watch",
         hero_h1_1: "Snap Thai & Global Meals", hero_h1_2: "AI Counts Every Kcal",
         hero_lead: "Snap 1–4 meal photos, scan 7-Eleven barcodes free, review before saving, and pair with a calm 24h IF dial & Weekly Calorie Bank in one iPhone + Apple Watch app.",
         hero_sec_cta: "Try Free Calorie & IF Tools ↓",
@@ -1068,7 +1071,7 @@
         v1_t: "AI Scan + Live Smart Swap", v1_s: "Instant macro breakdown with live calorie savings as you tweak portions.",
         v2_t: "Interactive 24h IF Dial + Pause", v2_s: "Drag your fasting window and pause anytime without losing your streak.",
         v3_t: "Weekly Calorie Bank + Watch 1-Tap", v3_s: "Bank weekday calories for buffets and log favorites straight from your wrist.",
-        feat_h2: "Built for Real Thai & Everyday Eating", feat_sub: "Tap any preview to zoom — real screens from GinD v1.2 designed for speed, accuracy, and zero-guilt consistency.",
+        feat_h2: "Built for Real Thai & Everyday Eating", feat_sub: "Tap any preview to zoom — real screens from GinD designed for speed, accuracy, and zero-guilt consistency.",
         zoom_lbl: "Zoom",
         s1_t: "Snap 1–4 Photos, AI Counts", s1_s: "Review portions, rice & oils before saving",
         s2_t: "Free 7-Eleven Barcode Scan", s2_s: "Exact label facts + sugar/sodium AI tip",
@@ -1094,6 +1097,7 @@
         pp_1: "Multi-photo (1–4) AI meal analysis with no monthly credit caps", pp_2: '"What Should I Eat Next?" AI meal suggestions', pp_3: "Full All-Time AI Health Coach report", pp_4: "AI nutrition-label OCR & 7-Eleven tips", pp_5: "Shareable Meal Cards & Weekly Recap for IG / LINE",
         p_try_pro: "Start 7-Day Free Trial on iPhone",
         cl_h2: "Public Changelog (What's New)", cl_sub: "Actively shipped based on real user feedback.",
+        v102_tag: "v1.0.2 — Live on App Store", v11_tag: "v1.1 — Launching Jan 1, 2027", v12_tag: "v1.2 — Coming Soon (TestFlight)",
         faq_h2: "Frequently Asked Questions",
         q1: "Does GinD really understand Thai street food & 7-Eleven items?", a1: "Yes — GinD is tuned specifically for Thai dishes (Pad Kra Pao, Khao Man Gai, Boat Noodles, Thai Tea) and includes a free barcode scanner with AI nutrition-label fallback for 7-Eleven items.",
         q2: "Are Progress Photos uploaded to iCloud or sent to AI?", a2: "Never. Progress Photos are stored strictly on your iPhone with iOS File Protection, excluded from iCloud backups, and locked behind Face ID.",
