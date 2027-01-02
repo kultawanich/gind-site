@@ -16,6 +16,7 @@
     h1 { margin: 0 0 6px; font-size: 28px; }
     .date { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
     h2 { margin: 24px 0 8px; font-size: 18px; }
+    h3 { margin: 16px 0 6px; font-size: 15px; color: var(--text); }
     p, li { color: var(--muted); font-size: 15px; }
     a { color: var(--accent); text-decoration: none; font-weight: 600; }
     .back { display: inline-block; margin-bottom: 16px; font-size: 14px; }
@@ -26,34 +27,50 @@
     <a class="back" href="./index.html">← Back to GinD Support</a>
     <div class="card">
       <h1>Privacy Policy</h1>
-      <div class="date">Effective Date: November 29, 2026</div>
+      <div class="date">Updated: January 2, 2027 (Effective Date: November 29, 2026)</div>
 
-      <p>GinD (กินดี) ("we", "our", or "the App") respects your privacy. This Privacy Policy explains how GinD collects, uses, and protects your information on iPhone and Apple Watch.</p>
+      <p>GinD (กินดี) ("we", "our", or "the App") respects your privacy. This Privacy Policy explains how GinD collects, uses, and protects your information across iPhone, Apple Watch, and Android devices.</p>
 
-      <h2>1. Data Stored Locally on Your Device</h2>
-      <p>Your meals, nutrition logs, water intake, fasting sessions, body goals, and favorite foods are stored locally on your device using Apple SwiftData and App Group storage (to power Home Screen Widgets and your paired Apple Watch). We do not require account registration and do not sell your personal data.</p>
-
-      <h2>2. Apple Health (HealthKit) Data</h2>
-      <p>With your explicit permission, GinD reads steps, active energy burned, basal energy, body weight, workouts, and water intake from Apple Health, and writes your logged dietary energy, water intake, weight, and workouts back to Apple Health.</p>
+      <h2>1. Data Stored Locally &amp; Automatic Backups</h2>
+      <p>Your meals, nutrition logs, water intake, fasting sessions, body goals, and favorite foods are stored locally on your device:</p>
       <ul>
-        <li>HealthKit data is used solely to calculate your daily calorie budget, trends, and optional on-demand AI health summaries.</li>
-        <li><strong>We never use HealthKit data for advertising, marketing, or data mining, and we never sell or share HealthKit data with data brokers or third-party advertisers.</strong></li>
+        <li><strong>iOS:</strong> Stored locally using Apple SwiftData and App Group storage (to power Home Screen Widgets and your paired Apple Watch).</li>
+        <li><strong>Android:</strong> Stored locally using Room database and DataStore preferences. When enabled on your device, Android Auto Backup may save an encrypted backup of your database and preferences to your private Google Drive account so you can restore your data when reinstalling GinD or upgrading to a new Android phone.</li>
+      </ul>
+      <p>We do not require account registration and do not sell your personal data.</p>
+
+      <h2>2. Apple Health (HealthKit) &amp; Google Health Connect</h2>
+
+      <h3>iOS — Apple Health (HealthKit)</h3>
+      <p>With your explicit permission, GinD reads steps, active energy burned, basal energy, body weight, workouts, and water intake from Apple Health, and writes your logged dietary energy, water intake, weight, and workouts back to Apple Health.</p>
+
+      <h3>Android — Google Health Connect</h3>
+      <p>With your explicit permission, GinD accesses the following data types through Google Health Connect solely to power your daily calorie budget, activity trends, and optional on-demand AI health summaries:</p>
+      <ul>
+        <li><strong>Read:</strong> Steps, Active Calories Burned, Total Calories Burned, Exercise Sessions, and Body Weight.</li>
+        <li><strong>Write:</strong> Nutrition (calories and macronutrients), Hydration (water intake), and Weight.</li>
+      </ul>
+      <p>The use of information received from Google Health Connect will adhere to the Health Connect Permissions policy, including the Limited Use requirements.</p>
+
+      <ul>
+        <li>HealthKit and Health Connect data are used solely to provide core health, nutrition, and fitness tracking features inside GinD.</li>
+        <li><strong>We never use HealthKit or Health Connect data for advertising, marketing, or data mining, and we never sell or share health data with data brokers or third-party advertisers.</strong></li>
       </ul>
 
       <h2>3. Camera, Photo Library &amp; AI Analysis</h2>
-      <p>When you choose to analyze a meal photo, text description, workout session, or request an on-demand AI health summary, the submitted photo or summarized metrics are transmitted securely over HTTPS through our proxy to our AI service provider (Google Gemini) strictly to generate your nutrition, workout burn, or wellness feedback. Submitted data is not used for advertising or shared with unrelated third parties.</p>
+      <p>When you choose to analyze a meal photo, text description, workout session, or request an on-demand AI health summary, the submitted photo or summarized metrics are transmitted securely over HTTPS (encrypted in transit) through our proxy strictly for transient processing by our AI service provider (Google Gemini) to generate your nutrition, workout burn, or wellness feedback. Submitted data is not permanently stored on our servers, is not used for advertising, and is not shared with unrelated third parties.</p>
 
       <h2>4. Subscriptions &amp; Payments</h2>
-      <p>Subscriptions and in-app purchases are processed securely by Apple via the App Store (StoreKit). We do not collect or store your payment card details.</p>
+      <p>Subscriptions and in-app purchases are processed securely by Apple via the App Store (StoreKit) on iOS and by Google via Google Play Billing on Android. We do not collect or store your payment card details. Our proxy performs server-side receipt or purchase-token validation strictly to verify active GinD Pro entitlement and enforce fair-use daily AI rate limits.</p>
 
       <h2>5. Wellness &amp; Medical Disclaimer</h2>
       <p>GinD provides AI-generated nutritional estimates, calorie calculations, and intermittent fasting tools for general wellness and informational purposes only. It is not a medical device and does not provide medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional before making significant dietary or fasting changes.</p>
 
       <h2>6. Data Deletion &amp; Your Controls</h2>
-      <p>You can delete individual meals, water logs, weight entries, or fasting sessions inside GinD at any time, revoke HealthKit/Camera permissions in iOS Settings, or delete the App to remove all locally stored data.</p>
+      <p>You can delete individual meals, water logs, weight entries, or fasting sessions inside GinD at any time, export or restore JSON backups in Settings, revoke HealthKit permissions in iOS Settings, revoke Health Connect permissions in Android Health Connect settings, revoke Camera permissions in device Settings, or uninstall the App to remove all locally stored data. Because GinD does not require an account, there is no remote user profile to delete.</p>
 
       <h2>7. Contact Us</h2>
-      <p>If you have any questions about this Privacy Policy, contact us at <a href="mailto:gindapp2026@gmail.com">gindapp2026@gmail.com</a>.</p>
+      <p>If you have any questions about this Privacy Policy, contact us at <a href="mailto:support@gind.app">support@gind.app</a>.</p>
     </div>
   </div>
 </body>
